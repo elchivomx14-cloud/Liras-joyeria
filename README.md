@@ -31,7 +31,7 @@ No cambies un número existente: el texto guardado en D1 se enlaza por él.
 
 ## Panel de administración
 
-Se abre de dos maneras: con el enlace **Acceso del equipo** al final de la página, o escribiendo `#admin` al final
+Se abre de tres maneras: con el botón **Panel** que siempre está arriba, en la barra, con el enlace **Acceso del equipo** al final de la página, o escribiendo `#admin` al final
 de la dirección (por ejemplo `https://tu-sitio/#admin`). Pide usuario y clave y se abre a pantalla completa, con
 tres pestañas y una barra fija abajo:
 
@@ -47,6 +47,20 @@ y *Editar en la página* (para escribir directamente sobre un texto y mover o ed
 
 El panel necesita el Worker y la base de datos de Cloudflare. En GitHub Pages el sitio se ve completo, pero el panel no
 puede guardar nada.
+
+## Si el panel dice que no puede conectar
+
+El panel habla con el Worker de Cloudflare. Para saber qué falta, abre en el navegador `https://TU-SITIO.pages.dev/api/me`:
+
+- Si ves **la página de la tienda** (y no un texto corto entre llaves), Cloudflare no está ejecutando el servidor: en el
+  repositorio faltan las carpetas `functions/` y `src/`. Súbelas (y `public/_routes.json`) y espera a que Cloudflare publique de nuevo.
+- Si ves `{"error":"Falta configurar SESSION_SECRET en Cloudflare"}` → agrega el secreto `SESSION_SECRET` (cualquier texto largo y al azar).
+- Si ves `{"admin":false,"csrf":null,"ready":false}` → faltan `ADMIN_USER` y `ADMIN_PASSWORD`.
+- Si ves `{"admin":false,"csrf":null,"ready":true}` → el servidor está bien; si aun así no entra, revisa usuario y clave.
+- Si al entrar dice "Error del servidor" → falta enlazar la base de datos D1 con el nombre `DB`, o ejecutar `schema.sql` en ella.
+
+Los secretos y la base de datos se configuran en Cloudflare, en *Workers y Pages → tu proyecto → Configuración*
+(*Variables y secretos* y *Enlaces*). Después de cambiarlos hay que volver a publicar (reintentar el despliegue).
 
 ## Fotos nuevas
 
