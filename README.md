@@ -29,9 +29,28 @@ Cada texto editable lleva un número en `data-t`. Los números 0 a 29 son los de
 los textos que ya guardaste en la base de datos siguen apareciendo. Los textos nuevos usan números desde el 100 (hoy llegan hasta el 118).
 No cambies un número existente: el texto guardado en D1 se enlaza por él.
 
+## Panel de administración
+
+Se abre de dos maneras: con el enlace **Acceso del equipo** al final de la página, o escribiendo `#admin` al final
+de la dirección (por ejemplo `https://tu-sitio/#admin`). Pide usuario y clave y se abre a pantalla completa, con
+tres pestañas y una barra fija abajo:
+
+- **Fotos** → una lista por categoría (Cadenas, Zarcillos, Anillos, Pulseras, Billeteras, Relojes). Cada pieza se puede
+  renombrar, ponerle precio, subir o bajar de lugar, cambiar de foto, mover a otra categoría o quitar. También se agregan
+  fotos nuevas.
+- **Textos** → todos los textos de la página en una lista, ordenados por sección, con "Restablecer" para volver al original.
+- **Contacto** → número de WhatsApp y enlace de Instagram.
+- **Barra de abajo** → *Publicar cambios*, *Copiar respaldo* (copia todo el contenido para guardarlo) y *Descartar cambios*.
+
+Nada se publica hasta pulsar *Publicar cambios*. Una vez dentro, arriba de la página queda una barra con *Panel*
+y *Editar en la página* (para escribir directamente sobre un texto y mover o editar piezas desde su tarjeta).
+
+El panel necesita el Worker y la base de datos de Cloudflare. En GitHub Pages el sitio se ve completo, pero el panel no
+puede guardar nada.
+
 ## Fotos nuevas
 
-Desde el panel de administración (`/#admin`) se suben igual que antes. El panel reduce cada foto a 1080 px de ancho
+Desde el panel de administración se suben igual que antes. El panel reduce cada foto a 1080 px de ancho
 como máximo antes de guardarla. Las fotos subidas así se muestran tal cual; solo las de `public/img/` usan miniatura
 (`public/img/t/`). Si agregas fotos a `public/img/` a mano, crea también la miniatura con el mismo nombre.
 

@@ -125,7 +125,7 @@ html:not(.w3d) .hero{order:1}
 .dot{border-radius:50%;background:#f1d68f;box-shadow:0 0 8px rgba(241,214,143,.7)}
 .dot.e{background:#4ff0b4;box-shadow:0 0 8px rgba(20,200,138,.8)}
 .hero{position:relative;z-index:5;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.7rem,2.2vh,1.4rem);text-align:center;padding:6rem 1.2rem 4rem}
-.w3d .hero{position:absolute;inset:0;min-height:0;padding:5.5rem 1.2rem calc(6rem + env(safe-area-inset-bottom,0px));pointer-events:none;will-change:transform,opacity}
+.w3d .hero{position:absolute;inset:0;min-height:0;padding:5.2rem 1.2rem calc(9rem + env(safe-area-inset-bottom,0px));pointer-events:none;will-change:transform,opacity}
 .w3d .hero>*{pointer-events:auto}
 .wel{font-size:clamp(1.35rem,3.6vw,2.2rem);line-height:1;rotate:-3deg;color:var(--gold-hi)}
 .hero h1{font:400 min(16.5vw,17vh)/.98 var(--disp);letter-spacing:.005em;text-transform:uppercase;display:grid;justify-items:center;max-width:100%;color:var(--fg)}
@@ -138,9 +138,10 @@ html:not(.w3d) .hero{order:1}
 .hero .row{margin-top:.4rem}
 .hint,.wprog{display:none}
 .w3d .hint{display:grid}.w3d .wprog{display:block}
-.hint{position:absolute;left:0;right:0;bottom:calc(2.4rem + env(safe-area-inset-bottom,0px));justify-items:center;gap:.6rem;font:600 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8f9488}
-.hint::after{content:"";width:2px;height:28px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:hn 2s var(--sp) infinite}
-@keyframes hn{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hint{position:absolute;left:0;right:0;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));justify-items:center;gap:.85rem;font:700 clamp(1.1rem,1.6vw,1.45rem)/1 var(--sans);letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--fg);text-shadow:0 2px 16px rgba(5,8,7,.95),0 0 24px rgba(216,180,90,.4)}
+.hint .mse{position:relative;display:block;width:clamp(32px,2.7vw,40px);height:clamp(54px,4.6vw,68px);border:2.5px solid var(--gold);border-radius:999px;box-shadow:0 0 24px -4px rgba(216,180,90,.65),inset 0 0 16px -6px rgba(216,180,90,.7)}
+.hint .mse::after{content:"";position:absolute;left:50%;top:11px;width:6px;height:13px;margin-left:-3px;border-radius:6px;background:var(--gold-hi);box-shadow:0 0 10px var(--gold);animation:hn 1.9s var(--sp) infinite}
+@keyframes hn{0%{transform:translateY(0);opacity:0}22%{opacity:1}72%{transform:translateY(22px);opacity:1}100%{transform:translateY(30px);opacity:0}}
 .wprog{position:absolute;right:18px;top:50%;height:120px;width:3px;translate:0 -50%;background:rgba(255,255,255,.18);z-index:6;border-radius:3px}
 .wprog::after{content:"";position:absolute;inset:0;border-radius:3px;background:var(--gold);box-shadow:0 0 10px var(--gold);transform-origin:top;transform:scaleY(var(--p,0))}
 .cap{text-align:center;width:min(92vw,900px)}
@@ -298,8 +299,8 @@ main>section.wrap,main>.wrap{padding-top:clamp(4.5rem,10vw,8.5rem)}
 body.isadm .ctl{display:flex}
 .addrow{padding-top:26px}
 .addp{display:none}body.isadm .addp{display:inline-flex}
-body.adm .tape .tr{animation-play-state:paused}
-body.adm [contenteditable=true]{outline:2px dashed var(--gold);outline-offset:6px;cursor:text}
+body.editing .tape .tr{animation-play-state:paused}
+body.editing [contenteditable=true]{outline:2px dashed var(--gold);outline-offset:6px;cursor:text}
 .dlg{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.84);display:grid;place-items:center;padding:20px;overflow:auto}
 .dbox{width:min(440px,100%);background:var(--black-2);color:var(--paper);border:1px solid rgba(216,180,90,.4);border-radius:22px;padding:28px;display:grid;gap:16px}
 .dbox h3{font:400 30px/1.1 var(--disp);text-transform:uppercase;color:var(--gold)}
@@ -330,10 +331,11 @@ body.adm [contenteditable=true]{outline:2px dashed var(--gold);outline-offset:6p
   .lbn.p{left:16px}.lbn.n{right:16px}
   .wprog{right:10px;height:90px}
 }
+@media(max-height:760px){.hint .mse{display:none}.hint{bottom:calc(1.4rem + env(safe-area-inset-bottom,0px))}.w3d .hero{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}}
 @media(max-height:620px){.w3d .hero{padding-top:4.6rem;gap:.45rem}.hero h1{font-size:min(14vw,15vh)}.lead{font-size:.92rem;line-height:1.4}.hint{display:none!important}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn:not(.g)::after,.ln2 .sf,.hint::after,.fab::before{animation:none}
+  .btn:not(.g)::after,.ln2 .sf,.hint .mse::after,.fab::before{animation:none}
   .tape .tr{animation:none}
   .js .rv{transition:opacity .25s;translate:none;scale:1;filter:none}
   .js .ent{translate:none;scale:1;filter:none;transition:opacity .5s calc(var(--i,0)*.06s)}
@@ -344,6 +346,83 @@ body.adm [contenteditable=true]{outline:2px dashed var(--gold);outline-offset:6p
 }
 @media(prefers-reduced-transparency:reduce){.nav,.edge,.lb::before,.mnav{backdrop-filter:none;-webkit-backdrop-filter:none}.nav{background:var(--bg)}.edge{display:none}.lb::before{background:#050706}.mnav{background:var(--bg)}}
 @media(prefers-contrast:more){.cap p,.lead{color:#fff}.cd,.nav{border-width:2px}}
+
+/* ───────── panel de administración: pantalla completa, pestañas y barra para publicar ───────── */
+.ftl{font:inherit;color:inherit;padding:.5rem 0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.22);cursor:pointer;transition:color .25s,text-decoration-color .25s}
+.ftl:hover{color:var(--gold-hi);text-decoration-color:var(--gold)}
+.adm{position:fixed;inset:0;z-index:100;overflow:auto;overscroll-behavior:contain;padding:0 1rem calc(8rem + env(safe-area-inset-bottom,0px));background:radial-gradient(900px 480px at 50% -8%,rgba(6,84,59,.55),transparent 72%),var(--bg);opacity:0;visibility:hidden;translate:0 28px;scale:.985;transition:opacity .5s var(--sp),translate .5s var(--sp),scale .5s var(--sp),visibility 0s .5s}
+.adm.open{opacity:1;visibility:visible;translate:0 0;scale:1;transition:opacity .5s var(--sp),translate .5s var(--sp),scale .5s var(--sp),visibility 0s}
+.adm-in{max-width:900px;margin:0 auto}
+.adm-hd{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin:0 -1rem .9rem;padding:calc(1.1rem + env(safe-area-inset-top,0px)) 1rem .9rem;transition:background-color .35s}
+.adm-hd::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:linear-gradient(#050807,rgba(5,8,7,0));pointer-events:none;opacity:0;transition:opacity .35s}
+.adm.sc .adm-hd{background:#050807}.adm.sc .adm-hd::after{opacity:1}
+.adm-hd h2{margin:0;font:400 clamp(2.2rem,6vw,3.5rem)/1 var(--disp);text-transform:uppercase;letter-spacing:.012em}
+.adm-hd h2 em{font:italic 400 .52em var(--acc);color:var(--gold);text-transform:none;letter-spacing:0;margin-left:.25em}
+.aga{display:flex;gap:.5rem;flex-wrap:wrap}
+.btn.s{padding:.52rem 1.05rem;font-size:.9rem}
+.adm-p{color:var(--mu);max-width:36em;margin-bottom:1.4rem}
+#admLogin{max-width:430px}
+.af{display:grid;gap:.4rem;margin-bottom:1rem}
+.af>span{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.adm input,.adm textarea,.adm select{width:100%;font:inherit;font-size:1rem;color:var(--fg);background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:.7rem .85rem;transition:border-color .25s,box-shadow .25s,background-color .25s}
+.adm select{appearance:none;-webkit-appearance:none;padding-right:2rem;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.adm textarea{min-height:3.2rem;resize:vertical;line-height:1.45}
+.adm input:focus-visible,.adm textarea:focus-visible,.adm select:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(216,180,90,.16);background-color:#0f1713}
+.adm input[type=file]{display:none}
+.adm-st{width:100%;text-align:center;font-size:.92rem;color:var(--mu);min-height:1.3em;margin-top:.7rem}
+#admLogin .adm-st{text-align:left;color:#ffb4a4}
+.adm-tabs{position:relative;display:flex;gap:.2rem;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(216,180,90,.3);width:fit-content;max-width:100%;margin:0 0 1.6rem;overflow-x:auto;scrollbar-width:none}
+.adm-tabs::-webkit-scrollbar{display:none}
+.adm-tabs button{flex:none;padding:.62rem 1.3rem;border-radius:999px;font-size:1.02rem;letter-spacing:.05em;line-height:1.1;color:var(--mu);transition:background-color .35s var(--sp),color .3s,box-shadow .35s}
+.adm-tabs button:hover{color:var(--fg)}
+.adm-tabs button[aria-selected=true]{background:linear-gradient(180deg,#f1d68f,#d0a444);color:var(--ink);box-shadow:0 6px 18px -8px rgba(216,180,90,.8)}
+#admBody>*{animation:admIn .7s var(--sp) both;animation-delay:calc(var(--i,0)*50ms)}
+@keyframes admIn{from{opacity:0;translate:0 18px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.agp{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.agp button{padding:.5rem .95rem;border-radius:999px;border:1px solid var(--ln);font-weight:600;font-size:.92rem;color:var(--mu);background:rgba(255,255,255,.03);transition:background-color .3s,color .3s,border-color .3s}
+.agp button:hover{border-color:rgba(216,180,90,.5);color:var(--fg)}
+.agp button[aria-pressed=true]{background:rgba(216,180,90,.16);border-color:var(--gold);color:var(--gold-hi)}
+.agp button small{opacity:.7;margin-left:.3em;font-weight:500}
+.adm-note{display:flex;gap:.8rem;align-items:flex-start;padding:.9rem 1rem;border-radius:16px;border:1px solid rgba(216,180,90,.3);background:rgba(216,180,90,.07);color:#d7d2c3;font-size:.95rem;margin-bottom:1.2rem}
+.adm-top{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.pr{display:grid;grid-template-columns:88px 1fr;gap:.9rem;padding:.8rem;border-radius:20px;border:1px solid var(--ln);background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01) 60%),var(--cd);margin-bottom:.65rem;animation:admIn .6s var(--sp) both;animation-delay:calc(var(--i,0)*35ms);transition:border-color .3s}
+.pr:hover,.pr:focus-within{border-color:rgba(216,180,90,.4)}
+.pr .th{position:relative;width:88px;height:88px;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(216,180,90,.3)}
+.pr .th img{display:block;width:100%;height:100%;object-fit:cover}
+.pr .th b{position:absolute;left:5px;top:5px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(5,8,7,.78);color:var(--gold-hi);font:700 .75rem/22px var(--sans);text-align:center}
+.pr .fl{display:grid;grid-template-columns:1fr 9.5rem;gap:.5rem}
+.pr .ac{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.pr .ac select{width:auto;flex:1 1 9rem;min-width:0;padding-top:.5rem;padding-bottom:.5rem;font-size:.92rem}
+.ib{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 .8rem;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.04);color:var(--fg);font-weight:600;font-size:.9rem;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--sp)}
+.ib:hover{border-color:var(--gold);color:var(--gold-hi)}
+.ib:active{transform:scale(.94)}
+.ib:disabled{opacity:.35;pointer-events:none}
+.ib.dn:hover{border-color:#ff8a76;color:#ffb4a4}
+.ib.dn.sure{background:#7a1f12;border-color:#ff8a76;color:#fff}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gp{margin-bottom:1.8rem}
+.gp>h3{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.9rem;font:400 clamp(1.5rem,3.4vw,2rem)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;color:var(--gold)}
+.gp>h3 small{font:500 .8rem var(--sans);letter-spacing:.06em;text-transform:none;color:var(--mu)}
+.tf{margin-bottom:.9rem}
+.tf>span{display:flex;justify-content:space-between;gap:1rem}
+.tf .rs{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--mu);text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,color .25s}
+.tf.ch .rs{opacity:1;pointer-events:auto}
+.tf .rs:hover{color:var(--gold-hi)}
+.gp .adm-st{min-height:0;margin:.1rem 0 0}.gp .adm-st:empty{display:none}
+.lnk{display:inline-flex;margin:.5rem 0 1.8rem;font-size:.92rem;color:var(--gold-hi);text-decoration:underline;text-underline-offset:4px}
+.adm-bar{position:fixed;left:0;right:0;bottom:0;z-index:101;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom,0px));background:var(--sb);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid rgba(216,180,90,.3);translate:0 110%;visibility:hidden;transition:translate .55s var(--sp),visibility 0s .55s}
+.adm-bar.open{translate:0 0;visibility:visible;transition:translate .55s var(--sp),visibility 0s}
+.adm-bar .btn{padding:.7rem 1.3rem;font-size:.98rem}
+.adm-bar .btn:disabled{opacity:.45;pointer-events:none}
+.adm-bar .adm-st{margin-top:0}
+.adm-bar .adm-st.ok{color:var(--em)}
+@media(max-width:560px){.pr{grid-template-columns:72px 1fr}.pr .th{width:72px;height:72px}.pr .fl{grid-template-columns:1fr}.adm-bar{gap:.45rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom,0px))}.adm-bar .btn{flex:1 1 0;padding:.62rem .4rem;font-size:.86rem;letter-spacing:.04em}.lg{display:none}.adm-bar .adm-st{order:-1;font-size:.82rem;margin:0}.adm{padding-bottom:calc(6.5rem + env(safe-area-inset-bottom,0px))}.adm-tabs{width:100%}.adm-tabs button{flex:1 1 auto;padding:.6rem .5rem;font-size:.92rem}.adm-hd h2{font-size:2.1rem}}
+@media(prefers-reduced-motion:reduce){.adm,.adm.open,.adm-bar,.adm-bar.open{transition:opacity .2s,visibility 0s;translate:none;scale:1}#admBody>*,.pr{animation:none}}
+@media(prefers-reduced-transparency:reduce){.adm-bar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}}
+
+.adm [hidden]{display:none!important}
+/* en pantallas táctiles el desenfoque al aparecer se omite: el scroll va más suave */
+@media(pointer:coarse){.js .rv,.js .ent,.js .rv.in,.js.ld .ent{filter:none}}
 </style></head><body>
 <a class="skip" href="#coleccion">Ir a la colección</a>
 <div class="edge" aria-hidden="true"></div>
@@ -388,7 +467,7 @@ body.adm [contenteditable=true]{outline:2px dashed var(--gold);outline-offset:6p
 <h1 class="ent" style="--i:2"><span data-t="0">Oro de 18k,</span><span class="ln2"><span data-t="1">hecho para</span><span class="sf" data-t="2">quedarse.</span></span></h1>
 <p class="lead ent" style="--i:3" data-t="3">Cadenas, zarcillos, anillos y pulseras en oro 18k. También vendemos relojes y reparamos tus prendas. Nuestra oficina está en El Rosal, Caracas, y también atendemos en La Guaira, Venezuela.</p>
 <div class="row ent" style="--i:4"><a class="btn mag" href="#coleccion">Ver la colección</a><a class="btn g mag" data-wa="Hola Lira’s Joyería, quiero hacer un pedido." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg>Escribir por WhatsApp</a></div>
-<div class="hint ent" style="--i:6" aria-hidden="true">Desliza</div>
+<div class="hint ent" style="--i:6" aria-hidden="true"><span>Desliza</span><i class="mse"></i></div>
 </div>
 <div class="wprog" id="wprog" aria-hidden="true"></div>
 </div>
@@ -485,7 +564,7 @@ body.adm [contenteditable=true]{outline:2px dashed var(--gold);outline-offset:6p
 
 <footer class="ft">
 <span class="wm" id="fwm" aria-hidden="true">Lira’s Jewelry</span>
-<div class="ft-row"><p>© <span id="yr">2026</span> Lira’s Joyería · El Rosal, Caracas · La Guaira, Venezuela</p><nav aria-label="Enlaces"><a data-ig href="https://www.instagram.com/liras_joyeria/" target="_blank" rel="noopener noreferrer">Instagram</a><a data-wa="Hola Lira’s Joyería, quiero información." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener">WhatsApp</a><a href="#inicio">Volver arriba</a></nav></div>
+<div class="ft-row"><p>© <span id="yr">2026</span> Lira’s Joyería · El Rosal, Caracas · La Guaira, Venezuela</p><nav aria-label="Enlaces"><a data-ig href="https://www.instagram.com/liras_joyeria/" target="_blank" rel="noopener noreferrer">Instagram</a><a data-wa="Hola Lira’s Joyería, quiero información." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener">WhatsApp</a><a href="#inicio">Volver arriba</a><button type="button" class="ftl" id="staff">Acceso del equipo</button></nav></div>
 </footer>
 
 <a class="fab" id="fl" data-wa="Hola Lira’s Joyería, quiero información." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><span aria-hidden="true">Escríbenos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg></a>
@@ -500,6 +579,15 @@ body.adm [contenteditable=true]{outline:2px dashed var(--gold);outline-offset:6p
 <a class="btn" id="lbw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg>Consultar esta pieza</a>
 <button class="lbn n" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
 </div>
+
+<div class="adm" id="adm" role="dialog" aria-modal="true" aria-label="Panel de administración" aria-hidden="true" inert>
+<div class="adm-in">
+<div class="adm-hd"><h2>Panel <em>de Lira’s</em></h2><div class="aga"><button type="button" class="btn g s" id="admOut" hidden>Salir<span class="lg"> de la cuenta</span></button><button type="button" class="btn g s" id="admX">Cerrar</button></div></div>
+<div id="admLogin"><p class="adm-p">Entra para cambiar fotos, precios, textos y contacto de la página. Lo que publiques lo ven todos los visitantes.</p><label class="af"><span>Usuario</span><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label class="af"><span>Clave</span><input id="lp" type="password" autocomplete="current-password"></label><button type="button" class="btn" id="admIn">Entrar</button><p class="adm-st" id="admMsg" role="status"></p></div>
+<div id="admEd" hidden><div class="adm-tabs" id="admTabs" role="tablist"></div><div id="admBody"></div></div>
+</div>
+</div>
+<div class="adm-bar" id="admBar" aria-hidden="true"><button type="button" class="btn" id="admSave" disabled>Publicar<span class="lg"> cambios</span></button><button type="button" class="btn g" id="admCopy">Copiar<span class="lg"> respaldo</span></button><button type="button" class="btn g" id="admReset">Descartar<span class="lg"> cambios</span></button><p class="adm-st" id="admSt" role="status">Sin cambios por publicar</p></div>
 
 <script type="application/json" id="st0">{"cats":{"cadenas":[{"s":"img/cadenas-01.jpg","n":"Cadena con dije de estrella","p":""},{"s":"img/cadenas-02.jpg","n":"Cadena con cruz de clavos","p":""},{"s":"img/cadenas-03.jpg","n":"Cadena con dijes de trébol","p":""},{"s":"img/cadenas-04.jpg","n":"Cadena con cruz","p":""},{"s":"img/cadenas-05.jpg","n":"Cadena con dije de ave","p":""},{"s":"img/cadenas-06.jpg","n":"Cadena con dije circular","p":""},{"s":"img/cadenas-07.jpg","n":"Cadena con timón","p":""},{"s":"img/cadenas-08.jpg","n":"Cadena con búho","p":""},{"s":"img/cadenas-09.jpg","n":"Cadena con elefante","p":""},{"s":"img/cadenas-10.jpg","n":"Cadena con estrella de David","p":""},{"s":"img/cadenas-11.jpg","n":"Cadena torzal con dije","p":""},{"s":"img/cadenas-12.jpg","n":"Cadena de bolitas con dije","p":""},{"s":"img/cadenas-13.jpg","n":"Cadena con dije lingote","p":""},{"s":"img/cadenas-14.jpg","n":"Cadena con cuerno italiano","p":""}],"zarcillos":[{"s":"img/zarcillos-01.jpg","n":"Argolla gruesa","p":""},{"s":"img/zarcillos-02.jpg","n":"Argollas pequeñas","p":""},{"s":"img/zarcillos-03.jpg","n":"Argollas surtidas","p":""},{"s":"img/zarcillos-04.jpg","n":"Argollas con diseño","p":""},{"s":"img/zarcillos-05.jpg","n":"Zarcillos de bola","p":""},{"s":"img/zarcillos-06.jpg","n":"Zarcillos con piedra verde","p":""},{"s":"img/zarcillos-07.jpg","n":"Zarcillos de flor","p":""},{"s":"img/zarcillos-08.jpg","n":"Topos y zarcillos variados","p":""}],"anillos":[{"s":"img/anillos-01.jpg","n":"Anillos tipo reloj y griego","p":""},{"s":"img/anillos-02.jpg","n":"Anillos y argollas de eslabón","p":""},{"s":"img/anillos-03.jpg","n":"Anillo fino","p":""}],"pulseras":[{"s":"img/pulseras-01.jpg","n":"Pulseras cubanas, 19 cm","p":""},{"s":"img/pulseras-02.jpg","n":"Pulseras con dijes y brillos, 18 cm","p":""},{"s":"img/pulseras-03.jpg","n":"Pulsera cubana, 20 cm","p":""},{"s":"img/pulseras-04.jpg","n":"Pulsera ajustable tricolor","p":""},{"s":"img/pulseras-05.jpg","n":"Pulsera con dijes","p":""},{"s":"img/pulseras-06.jpg","n":"Pulsera con piezas en oro","p":""}],"billeteras":[{"s":"img/billeteras-01.jpg","n":"Billeteras de cuero","p":""}],"relojes":[{"s":"img/relojes-01.jpg","n":"Reloj Ciloa dorado rosa","p":""},{"s":"img/relojes-02.jpg","n":"Reloj Ciloa esfera ilustrada","p":""},{"s":"img/relojes-03.jpg","n":"Reloj Ciloa cronógrafo","p":""},{"s":"img/relojes-04.jpg","n":"Reloj Ciloa correa beige","p":""},{"s":"img/relojes-05.jpg","n":"Reloj Ciloa cuadrado","p":""},{"s":"img/relojes-06.jpg","n":"Reloj Ciloa plateado","p":""},{"s":"img/relojes-07.jpg","n":"Reloj Invicta correa gris","p":""}]},"t":{},"cfg":{"wa":"56933931621","ig":"https://www.instagram.com/liras_joyeria/"}}</script>
 <script type="application/json" id="dims">{"img/anillos-01.jpg":[720,1280],"img/anillos-02.jpg":[720,1280],"img/anillos-03.jpg":[716,1280],"img/billeteras-01.jpg":[1080,1920],"img/cadenas-01.jpg":[720,1280],"img/cadenas-02.jpg":[720,1280],"img/cadenas-03.jpg":[716,1280],"img/cadenas-04.jpg":[720,1280],"img/cadenas-05.jpg":[720,1280],"img/cadenas-06.jpg":[720,1280],"img/cadenas-07.jpg":[716,1280],"img/cadenas-08.jpg":[720,1280],"img/cadenas-09.jpg":[720,1280],"img/cadenas-10.jpg":[720,1280],"img/cadenas-11.jpg":[720,1280],"img/cadenas-12.jpg":[720,1280],"img/cadenas-13.jpg":[716,1280],"img/cadenas-14.jpg":[720,1280],"img/hero.jpg":[1080,638],"img/logo.jpg":[720,1280],"img/pulseras-01.jpg":[1080,1416],"img/pulseras-02.jpg":[1080,1434],"img/pulseras-03.jpg":[720,1280],"img/pulseras-04.jpg":[768,1029],"img/pulseras-05.jpg":[720,1280],"img/pulseras-06.jpg":[716,1280],"img/relojes-01.jpg":[1080,1920],"img/relojes-02.jpg":[1080,1920],"img/relojes-03.jpg":[1080,1920],"img/relojes-04.jpg":[1080,1920],"img/relojes-05.jpg":[1080,1920],"img/relojes-06.jpg":[1080,1920],"img/relojes-07.jpg":[1080,1920],"img/zarcillos-01.jpg":[720,1280],"img/zarcillos-02.jpg":[720,1280],"img/zarcillos-03.jpg":[1080,1436],"img/zarcillos-04.jpg":[1080,1422],"img/zarcillos-05.jpg":[720,1280],"img/zarcillos-06.jpg":[720,1280],"img/zarcillos-07.jpg":[720,1280],"img/zarcillos-08.jpg":[720,1280]}</script>
@@ -534,6 +622,7 @@ await Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTime
 
 // textos editables: cada uno lleva su número (data-t) y se guardan por ese número
 const TXT=$$('[data-t]'),CP=$$('[data-c]');
+const DEF={};TXT.forEach(e=>DEF[e.dataset.t]=e.innerHTML);
 function syncCopies(){CP.forEach(e=>{const s=$(`[data-t="${e.dataset.c}"]`);if(s)e.innerHTML=s.innerHTML})}
 function applyText(){TXT.forEach(e=>{const v=ST.t[e.dataset.t];if(v!=null)e.innerHTML=v});syncCopies()}
 function applyCfg(){$$('[data-wa]').forEach(a=>a.href=link(a.dataset.wa));$$('[data-ig]').forEach(a=>a.href=ST.cfg.ig)}
@@ -584,12 +673,15 @@ if(LERP){
   root.classList.add('lenis');
   addEventListener('wheel',e=>{
     if(e.ctrlKey||e.defaultPrevented||document.body.classList.contains('lock'))return;
-    if(e.target.closest&&e.target.closest('.lb,.dlg,.mnav'))return;
+    if(e.target.closest&&e.target.closest('.lb,.dlg,.mnav,.adm'))return;
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     e.preventDefault();ty=clamp(ty+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1),0,maxY());
   },{passive:false});
   addEventListener('scroll',()=>{if(ty===sy&&Math.abs(scrollY-sy)>3){sy=ty=scrollY}},{passive:true});
-  FR.push(dt=>{if(ty===sy)return;sy+=(ty-sy)*(1-Math.exp(-dt*9));if(Math.abs(ty-sy)<.4)sy=ty;scrollTo(0,sy)});
+  // si la persona usa el teclado o arrastra la barra mientras el scroll aún se desliza, manda lo que ella hace
+  addEventListener('keydown',e=>{if(ty!==sy&&['PageDown','PageUp','Home','End',' ','ArrowDown','ArrowUp'].includes(e.key))sy=ty=scrollY},true);
+  addEventListener('pointerdown',e=>{if(e.target===root)sy=ty=scrollY},true);
+  FR.push(dt=>{if(ty===sy)return;sy+=(ty-sy)*(1-Math.exp(-dt*5.1));if(Math.abs(ty-sy)<.4)sy=ty;scrollTo(0,sy)});
 }
 function scrollToEl(el){
   const pt=parseFloat(getComputedStyle(el).paddingTop)||0,off=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
@@ -856,23 +948,149 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ld')));
 if(first===undefined)live.then(j=>{if(j&&j.cats&&!CAN){ST=j;paint()}});
 if(KEYS.includes(location.hash.slice(1)))setTimeout(()=>goHash(location.hash),50);
 
-// ===== PANEL DE ADMINISTRACIÓN (solo quien puede editar esta página) =====
+// ===== PANEL DE ADMINISTRACIÓN (pantalla completa; solo edita quien entra con usuario y clave) =====
 function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const r=Math.min(1,1080/im.width,1920/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);(function tr(q){c.toBlob(b=>{if(!b)return no();if(b.size>1.3e6&&q>.5)tr(q-.12);else ok(b)},'image/jpeg',q)})(.82)};im.onerror=()=>no();im.src=u})}
 async function up(b){const f=new FormData();f.append('f',b,'p.jpg');const r=await fetch('/api/upload',{method:'POST',headers:{'X-CSRF':CSRF},body:f}),j=await r.json();if(!r.ok)throw new Error(j.error||'error');return j.url}
 function dlg(h){const d=document.createElement('div');d.className='dlg';d.innerHTML='<div class="dbox">'+h+'</div>';document.body.appendChild(d);return d}
-async function initAdmin(){
+
+const adm=$('#adm'),admBar=$('#admBar'),admSave=$('#admSave');
+const GR=[
+ ['Inicio',[[105,'Frase pequeña sobre el título'],[0,'Título · línea 1'],[1,'Título · línea 2'],[2,'Título · línea 2 (letra dorada)'],[3,'Texto de presentación']]],
+ ['Cinta dorada',[[100,'Palabra 1'],[101,'Palabra 2'],[102,'Palabra 3'],[103,'Palabra 4'],[104,'Palabra 5']]],
+ ['Recorrido 3D del inicio',[[110,'Cadenas · título'],[111,'Cadenas · frase'],[112,'Anillos · título'],[113,'Anillos · frase'],[114,'Relojes · título'],[115,'Relojes · frase']]],
+ ['Colección',[[106,'Etiqueta pequeña'],[107,'Título · línea 1'],[108,'Título · línea 2'],[109,'Texto bajo el título'],[4,'Cadenas · título'],[5,'Cadenas · texto'],[6,'Zarcillos · título'],[7,'Zarcillos · texto'],[8,'Anillos · título'],[9,'Anillos · texto'],[10,'Pulseras · título'],[11,'Pulseras · texto'],[12,'Billeteras · título'],[13,'Billeteras · texto']]],
+ ['Relojes',[[116,'Etiqueta pequeña'],[14,'Título'],[15,'Texto']]],
+ ['Reparaciones',[[117,'Etiqueta pequeña'],[16,'Título'],[18,'Servicio 1 · título'],[19,'Servicio 1 · texto'],[20,'Servicio 2 · título'],[21,'Servicio 2 · texto'],[22,'Servicio 3 · título'],[23,'Servicio 3 · texto'],[24,'Servicio 4 · título'],[25,'Servicio 4 · texto'],[17,'Recuadro dorado · texto']]],
+ ['Visítanos',[[118,'Etiqueta pequeña'],[26,'Título'],[27,'Texto'],[28,'Nombre del negocio'],[29,'Dirección y horario (una línea por renglón)']]]
+];
+const TABS=[['fotos','Fotos'],['textos','Textos'],['contacto','Contacto']];
+let TAB='fotos',ACAT='cadenas',ANIM=true,lastF=null,inited=false;
+const h2t=h=>{const d=document.createElement('div');d.innerHTML=String(h).replace(/<br\s*\/?>/gi,'\n');return d.textContent};
+const t2h=t=>esc(t).replace(/\n/g,'<br>');
+const curT=n=>ST.t[n]!=null?ST.t[n]:DEF[n];
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const ICO={up:'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',dn:'<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',tr:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',im:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>',pl:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'};
+function say(m,ok){const a=$('#admSt'),b=$('#a4');if(a){a.textContent=m;a.classList.toggle('ok',!!ok)}if(b)b.textContent=m}
+function dirty(){dirt=true;admSave.disabled=false;const a=$('#a3');if(a)a.disabled=false;say('Hay cambios sin publicar')}
+let rp=0;function repaint(now){clearTimeout(rp);const go=()=>{render();worldImgs()};now?go():rp=setTimeout(go,260)}
+function touch(){dirty();repaint()}
+
+function openAdm(){
+  if(adm.classList.contains('open'))return;
+  lastF=document.activeElement;adm.removeAttribute('inert');adm.setAttribute('aria-hidden','false');adm.scrollTop=0;
+  document.body.classList.add('lock');
+  requestAnimationFrame(()=>adm.classList.add('open'));
+  CAN?showEd():showLogin();
+}
+function closeAdm(){
+  adm.classList.remove('open');adm.setAttribute('inert','');adm.setAttribute('aria-hidden','true');
+  admBar.classList.remove('open');admBar.setAttribute('aria-hidden','true');document.body.classList.remove('lock');
+  if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search);
+  if(lastF&&lastF.focus)lastF.focus({preventScroll:true});
+}
+function showLogin(){$('#admLogin').hidden=false;$('#admEd').hidden=true;$('#admOut').hidden=true;admBar.classList.remove('open');$('#admMsg').textContent='';setTimeout(()=>{if(!CAN)$('#lu').focus({preventScroll:true})},400)}
+function showEd(){$('#admLogin').hidden=true;$('#admEd').hidden=false;$('#admOut').hidden=false;admBar.classList.add('open');admBar.setAttribute('aria-hidden','false');ANIM=true;tabsR();bodyR()}
+function tabsR(){const T=$('#admTabs');T.textContent='';TABS.forEach(([k,n])=>{const b=mk('button','',n);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',k===TAB);b.onclick=()=>{if(TAB===k)return;TAB=k;ANIM=true;tabsR();bodyR();adm.scrollTo({top:0,behavior:still?'instant':'smooth'})};T.append(b)})}
+function bodyR(){const B=$('#admBody');B.textContent='';(TAB==='fotos'?fotosUI:TAB==='textos'?textosUI:contactoUI)(B);[...B.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,8)));ANIM=false;$$('textarea',B).forEach(autoh)}
+function autoh(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+
+// —— pestaña Fotos ——
+const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.multiple=true;fi.hidden=true;document.body.appendChild(fi);let fc='cadenas';
+fi.onchange=async()=>{const files=[...fi.files];if(!files.length)return;say('Procesando '+files.length+' foto(s)…');let n=0;for(const f of files){try{ST.cats[fc].push({s:await up(await shrink(f)),n:'Nueva pieza',p:''});n++}catch(e){say('Error: '+(e.message||'no se pudo subir'))}}
+  if(n){repaint(true);dirty();say(n+' foto(s) agregadas. Ponles nombre y precio y pulsa “Publicar cambios”.');if(adm.classList.contains('open')){ACAT=fc;ANIM=false;bodyR();setTimeout(()=>adm.scrollTo({top:adm.scrollHeight,behavior:still?'instant':'smooth'}),60)}}else say('No se pudo leer la foto')};
+function addTo(k){fc=k;fi.value='';fi.click()}
+function fotosUI(B){
+  const pills=mk('div','agp');
+  Object.keys(LAB).forEach(k=>{const b=mk('button');b.type='button';b.setAttribute('aria-pressed',k===ACAT);b.append(LAB[k]);const s=mk('small',null,String(ST.cats[k].length));b.append(s);b.onclick=()=>{if(ACAT===k)return;ACAT=k;ANIM=true;bodyR()};pills.append(b)});
+  B.append(pills);
+  const L=ST.cats[ACAT];
+  const top=mk('div','adm-top');top.append(mk('p','adm-p',L.length?L.length+' pieza(s) en '+LAB[ACAT]+'. Cambia el nombre, el precio o el orden; se ve al instante detrás del panel.':'Esta categoría todavía no tiene fotos.'));
+  const add=mk('button','btn s');add.type='button';add.innerHTML=ICO.pl;add.append(' Agregar fotos');add.querySelector('svg').style.cssText='width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round';add.onclick=()=>addTo(ACAT);top.append(add);top.firstChild.style.margin='0';B.append(top);
+  if(['cadenas','anillos','relojes'].includes(ACAT)){const n=mk('div','adm-note','La primera foto de Cadenas, de Anillos y de Relojes es la que vuela en el recorrido 3D del inicio. Si quieres cambiarla, muévela al primer lugar.');B.append(n)}
+  L.forEach((p,j)=>B.append(prow(p,j,L)));
+}
+function prow(p,j,L){
+  const r=mk('div','pr');r.style.setProperty('--i',Math.min(j,10));if(!ANIM)r.style.animation='none';
+  const th=mk('div','th'),im=new Image();im.loading='lazy';im.decoding='async';im.alt='';im.src=thumb(p.s);im.onerror=()=>{if(!im.dataset.f){im.dataset.f=1;im.src=p.s}};th.append(im,mk('b','',String(j+1)));
+  const col=mk('div'),fl=mk('div','fl'),nm=mk('input'),pr=mk('input');
+  nm.value=p.n||'';nm.placeholder='Nombre de la pieza';nm.setAttribute('aria-label','Nombre de la pieza '+(j+1));nm.maxLength=120;nm.oninput=()=>{p.n=nm.value;touch()};
+  pr.value=p.p||'';pr.placeholder='Precio (ej. $120)';pr.setAttribute('aria-label','Precio de la pieza '+(j+1));pr.maxLength=40;pr.oninput=()=>{p.p=pr.value;touch()};
+  fl.append(nm,pr);
+  const ac=mk('div','ac'),btn=(ic,lab,fn,cls)=>{const b=mk('button','ib'+(cls?' '+cls:''));b.type='button';b.innerHTML=ic;b.setAttribute('aria-label',lab);b.title=lab;b.onclick=fn;return b};
+  const swap=d=>{const t=L[j+d];L[j+d]=L[j];L[j]=t;repaint(true);dirty();ANIM=false;bodyR()};
+  const u=btn(ICO.up,'Subir',()=>swap(-1));u.disabled=j===0;const d=btn(ICO.dn,'Bajar',()=>swap(1));d.disabled=j===L.length-1;
+  const lab=mk('label','ib');lab.innerHTML=ICO.im;lab.append(' Cambiar foto');const inp=mk('input');inp.type='file';inp.accept='image/*';lab.append(inp);
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;say('Subiendo foto…');try{p.s=await up(await shrink(f));im.src=thumb(p.s);im.dataset.f='';repaint(true);dirty();say('Foto cambiada. Falta publicar.')}catch(e){say('No se pudo subir la foto')}};
+  const mv=mk('select');mv.setAttribute('aria-label','Mover a otra categoría');mv.append(new Option('Mover a…',''));Object.keys(LAB).filter(x=>x!==ACAT).forEach(x=>mv.append(new Option(LAB[x],x)));
+  mv.onchange=()=>{if(!mv.value)return;L.splice(j,1);ST.cats[mv.value].push(p);repaint(true);dirty();say('Movida a '+LAB[mv.value]+' (al final de la lista).');ANIM=false;bodyR()};
+  let sure=0;const dl=btn(ICO.tr,'Quitar pieza',()=>{if(!sure){sure=1;dl.classList.add('sure');dl.querySelector('svg').insertAdjacentHTML('afterend','<span style="margin-left:.4rem">¿Seguro?</span>');dl.style.padding='0 .9rem';setTimeout(()=>{if(dl.isConnected){sure=0;dl.classList.remove('sure');dl.innerHTML=ICO.tr;dl.style.padding=''}},3000);return}L.splice(j,1);repaint(true);dirty();ANIM=false;bodyR()},'dn');
+  ac.append(u,d,lab,mv,dl);col.append(fl,ac);col.style.display='contents';fl.style.gridColumn='2';r.append(th,fl,ac);
+  return r;
+}
+
+// —— pestaña Textos ——
+function textosUI(B){
+  B.append(mk('div','adm-note','Cambia cualquier texto de la página. Se ve al instante detrás del panel y no se publica hasta que pulses “Publicar cambios”. En “Dirección y horario”, cada renglón es una línea nueva.'));
+  GR.forEach(([g,fs])=>{
+    const w=mk('section','gp'),h=mk('h3',null,g);w.append(h);
+    fs.forEach(([n,lab])=>{
+      const f=mk('label','af tf'),sp=mk('span'),rs=mk('button','rs','Restablecer');rs.type='button';sp.append(lab,rs);
+      const ta=mk('textarea');ta.value=h2t(curT(n));ta.rows=1;ta.maxLength=1500;ta.setAttribute('aria-label',g+' · '+lab);
+      const upd=()=>f.classList.toggle('ch',h2t(curT(n))!==h2t(DEF[n]));upd();
+      const put=v=>{$$(`[data-t="${n}"]`).forEach(e=>{if(e!==document.activeElement)e.innerHTML=v});syncCopies()};
+      ta.oninput=()=>{ST.t[n]=t2h(ta.value);put(ST.t[n]);upd();autoh(ta);dirty()};
+      rs.onclick=e=>{e.preventDefault();delete ST.t[n];ta.value=h2t(DEF[n]);put(DEF[n]);upd();autoh(ta);dirty()};
+      f.append(sp,ta);w.append(f);
+    });
+    B.append(w);
+  });
+}
+
+// —— pestaña Contacto ——
+function contactoUI(B){
+  const w=mk('section','gp');w.append(mk('h3',null,'Contacto'));
+  const f1=mk('label','af'),s1=mk('span',null,'WhatsApp (con código de país, sin + ni espacios)'),i1=mk('input');i1.inputMode='numeric';i1.value=ST.cfg.wa;i1.placeholder='Ej: 584121234567';f1.append(s1,i1);
+  const m1=mk('p','adm-st');m1.style.textAlign='left';const t1=mk('a','lnk','Probar enlace de WhatsApp');t1.target='_blank';t1.rel='noopener';t1.href=link('Hola, es una prueba.');
+  i1.oninput=()=>{const v=i1.value.replace(/\D/g,'');if(v.length<8||v.length>15){m1.textContent='El número debe tener entre 8 y 15 dígitos.';return}m1.textContent='';ST.cfg.wa=v;applyCfg();t1.href=link('Hola, es una prueba.');dirty()};
+  const f2=mk('label','af'),s2=mk('span',null,'Enlace de Instagram'),i2=mk('input');i2.value=ST.cfg.ig;i2.placeholder='https://www.instagram.com/liras_joyeria/';i2.autocapitalize='none';f2.append(s2,i2);
+  const m2=mk('p','adm-st');m2.style.textAlign='left';const t2=mk('a','lnk','Probar enlace de Instagram');t2.target='_blank';t2.rel='noopener';t2.href=ST.cfg.ig;
+  i2.oninput=()=>{const v=i2.value.trim();if(!/^https:\/\/[^\s"<>]+$/.test(v)){m2.textContent='Debe empezar con https://';return}m2.textContent='';ST.cfg.ig=v;applyCfg();t2.href=v;dirty()};
+  w.append(f1,m1,t1,f2,m2,t2);B.append(w);
+}
+
+// —— barra de abajo: publicar, respaldo, descartar ——
+async function publish(){
+  const a=$('#a3');admSave.disabled=true;if(a)a.disabled=true;say('Publicando…');
+  try{const r=await fetch('/api/save',{method:'POST',headers:{'X-CSRF':CSRF,'Content-Type':'application/json'},body:JSON.stringify(ST)}),j=await r.json();if(!r.ok)throw new Error(j.error||'error');dirt=false;say('Publicado ✓ Ya lo ven todos los visitantes',true)}
+  catch(x){admSave.disabled=false;if(a)a.disabled=false;say('No se pudo publicar: '+x.message)}
+}
+admSave.onclick=publish;
+$('#admCopy').onclick=async()=>{const t=JSON.stringify(ST);try{await navigator.clipboard.writeText(t)}catch(e){const a=mk('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}say('Respaldo copiado ✓ Pégalo en un archivo para guardarlo',true)};
+let rsT=0;$('#admReset').onclick=e=>{const b=e.currentTarget;if(!dirt){say('No hay cambios que descartar');return}if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='¿Seguro?';clearTimeout(rsT);rsT=setTimeout(()=>{b.dataset.s='';b.innerHTML='Descartar<span class="lg"> cambios</span>'},3200);return}dirt=false;location.reload()};
+$('#admX').onclick=closeAdm;
+adm.addEventListener('scroll',()=>adm.classList.toggle('sc',adm.scrollTop>6),{passive:true});
+$('#admOut').onclick=async()=>{try{await fetch('/api/logout',{method:'POST',headers:{'X-CSRF':CSRF}})}catch(e){}dirt=false;location.reload()};
+async function login(){const m=$('#admMsg'),b=$('#admIn');m.textContent='';b.disabled=true;
+  try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:$('#lu').value,p:$('#lp').value})}),j=await r.json();if(!r.ok){m.textContent=j.error||'Usuario o clave incorrectos';return}CSRF=j.csrf;$('#lp').value='';initAdmin();showEd()}
+  catch(x){m.textContent='No se pudo conectar con el servidor. El panel solo funciona en el sitio que está en Cloudflare, no en GitHub Pages.'}
+  finally{b.disabled=false}}
+$('#admIn').onclick=login;$('#lp').addEventListener('keydown',k=>{if(k.key==='Enter')login()});$('#lu').addEventListener('keydown',k=>{if(k.key==='Enter')$('#lp').focus()});
+$('#staff').onclick=openAdm;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&adm.classList.contains('open')&&!$('.dlg'))closeAdm()});
+
+// —— modo administradora: barra de arriba, edición sobre la página y controles en las tarjetas ——
+function initAdmin(){
+  if(inited)return;inited=true;
   CAN=true;render();worldImgs();document.body.classList.add('isadm');
-  const bar=document.createElement('div');bar.className='adb';bar.innerHTML='<button id="a1">✎ Editar página</button><button id="a2">Contacto</button><button id="a3" class="pri" disabled>Publicar cambios</button><button id="a5">Salir</button><span id="a4">Modo administradora</span>';document.body.appendChild(bar);
+  const bar=document.createElement('div');bar.className='adb';bar.innerHTML='<button id="a2" class="pri">☰ Panel</button><button id="a1">✎ Editar en la página</button><button id="a3" disabled>Publicar cambios</button><button id="a5">Salir</button><span id="a4">Modo administradora</span>';document.body.appendChild(bar);
   const sv=()=>root.style.setProperty('--adm',bar.offsetHeight+'px');sv();new ResizeObserver(sv).observe(bar);
-  const a1=$('#a1',bar),a3=$('#a3',bar),a4=$('#a4',bar),say=m=>a4.textContent=m;
-  const dirty=()=>{dirt=true;a3.disabled=false;say('Cambios sin publicar')};
-  a1.onclick=()=>{const on=!document.body.classList.contains('adm');document.body.classList.toggle('adm',on);TXT.forEach(e=>e.contentEditable=on);a1.textContent=on?'✓ Salir de edición':'✎ Editar página';say(on?'Toca cualquier texto para editarlo':'Modo administradora')};
+  const a1=$('#a1',bar);
+  $('#a2',bar).onclick=openAdm;$('#a3',bar).onclick=publish;
+  a1.onclick=()=>{const on=!document.body.classList.contains('editing');document.body.classList.toggle('editing',on);TXT.forEach(e=>e.contentEditable=on);a1.textContent=on?'✓ Salir de edición':'✎ Editar en la página';say(on?'Toca cualquier texto de la página para editarlo':'Modo administradora')};
   TXT.forEach(e=>{e.addEventListener('input',()=>{ST.t[e.dataset.t]=e.innerHTML;syncCopies();dirty()});e.addEventListener('paste',v=>{v.preventDefault();document.execCommand('insertText',false,(v.clipboardData||window.clipboardData).getData('text'))})});
-  // botones "agregar fotos" por categoría
-  const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.multiple=true;fi.hidden=true;document.body.appendChild(fi);let fc='';
-  for(const k in LAB){const row=$(`[data-addrow="${k}"]`),b=document.createElement('button');b.className='btn addp';b.textContent='+ Agregar fotos a '+LAB[k];b.onclick=()=>{fc=k;fi.value='';fi.click()};row&&row.appendChild(b)}
-  fi.onchange=async()=>{say('Procesando fotos…');let n=0;for(const f of fi.files){try{ST.cats[fc].push({s:await up(await shrink(f)),n:'Nueva pieza',p:''});n++}catch(e){say('Error: '+(e.message||'no se pudo subir'))}}if(n){render();dirty();say(n+' foto(s) agregadas. Toca Editar para ponerles nombre y precio.')}else say('No se pudo leer la foto')};
-  // editar / mover piezas
+  // botones "agregar fotos" por categoría, dentro de la página
+  for(const k in LAB){const row=$(`[data-addrow="${k}"]`),b=document.createElement('button');b.className='btn addp';b.textContent='+ Agregar fotos a '+LAB[k];b.onclick=()=>addTo(k);row&&row.appendChild(b)}
+  // editar / mover piezas desde la tarjeta
   document.addEventListener('click',e=>{const b=e.target.closest('.ctl button');if(!b)return;const c=b.parentNode,k=c.dataset.k,j=+c.dataset.j,L=ST.cats[k];
     if(b.dataset.a=='l'&&j>0){[L[j-1],L[j]]=[L[j],L[j-1]];render();worldImgs();dirty()}
     if(b.dataset.a=='r'&&j<L.length-1){[L[j+1],L[j]]=[L[j],L[j+1]];render();worldImgs();dirty()}
@@ -881,17 +1099,11 @@ async function initAdmin(){
       $('#ex',d).onclick=()=>d.remove();
       $('#ed',d).onclick=v=>{if(!sure){sure=true;v.target.textContent='¿Seguro? Toca de nuevo';return}L.splice(j,1);render();worldImgs();dirty();d.remove()};
       $('#eg',d).onclick=async()=>{if(nf){try{p.s=await up(nf)}catch(x){say('No se pudo subir la foto');return}}p.n=$('#en',d).value.trim()||'Pieza';p.p=$('#ep',d).value.trim();const nk=$('#ec',d).value;if(nk!=k){L.splice(j,1);ST.cats[nk].push(p)}render();worldImgs();dirty();d.remove()}}});
-  // contacto
-  $('#a2',bar).onclick=()=>{const d=dlg(`<h3>Contacto</h3><label>WhatsApp (código de país y número, sin + ni espacios)<input id="cw" value="${esc(ST.cfg.wa)}" inputmode="numeric"></label><label>Enlace de Instagram<input id="ci" value="${esc(ST.cfg.ig)}"></label><div class="dact"><button id="cx">Cancelar</button><button id="cg" class="pri">Guardar</button></div>`);$('#cx',d).onclick=()=>d.remove();$('#cg',d).onclick=()=>{ST.cfg.wa=$('#cw',d).value.replace(/\D/g,'')||ST.cfg.wa;ST.cfg.ig=$('#ci',d).value.trim()||ST.cfg.ig;applyCfg();render();dirty();d.remove()}};
-  $('#a5',bar).onclick=async()=>{try{await fetch('/api/logout',{method:'POST',headers:{'X-CSRF':CSRF}})}catch(e){}dirt=false;location.reload()};
-  a3.onclick=async()=>{a3.disabled=true;say('Publicando…');try{const r=await fetch('/api/save',{method:'POST',headers:{'X-CSRF':CSRF,'Content-Type':'application/json'},body:JSON.stringify(ST)}),j=await r.json();if(!r.ok)throw new Error(j.error||'error');dirt=false;say('Publicado ✓ Ya lo ven todos los visitantes')}catch(x){a3.disabled=false;say('No se pudo publicar: '+x.message)}};
+  $('#a5',bar).onclick=$('#admOut').onclick;
   addEventListener('beforeunload',e=>{if(dirt){e.preventDefault();e.returnValue=''}});
 }
 (async()=>{try{const m=await(await fetch('/api/me',{cache:'no-store'})).json();if(m.admin){CSRF=m.csrf;initAdmin()}}catch(e){}chk()})();
-function openLogin(){if(CAN||$('.dlg'))return;const d=dlg(`<h3>Acceso administradora</h3><label>Usuario<input id="lu" autocomplete="username"></label><label>Clave<input id="lp" type="password" autocomplete="current-password"></label><p id="lm" style="color:#ffb4a4"></p><div class="dact"><button id="lx">Cancelar</button><button id="ll" class="pri">Entrar</button></div>`);
-  const go=async()=>{const m=$('#lm',d);m.textContent='';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({u:$('#lu',d).value,p:$('#lp',d).value})}),j=await r.json();if(!r.ok){m.textContent=j.error||'Error';return}CSRF=j.csrf;d.remove();history.replaceState(null,'',location.pathname+location.search);initAdmin()}catch(x){m.textContent='No se pudo conectar con el servidor'}};
-  $('#lx',d).onclick=()=>d.remove();$('#ll',d).onclick=go;$('#lp',d).addEventListener('keydown',k=>{if(k.key=='Enter')go()});$('#lu',d).focus()}
-function chk(){if(location.hash==='#admin')openLogin()}
+function chk(){if(location.hash==='#admin')openAdm()}
 addEventListener('hashchange',()=>{chk();if(KEYS.includes(location.hash.slice(1)))goHash(location.hash)});
 </script>
 </body></html>

@@ -41,7 +41,7 @@
 <h1 class="ent" style="--i:2"><span data-t="0">Oro de 18k,</span><span class="ln2"><span data-t="1">hecho para</span><span class="sf" data-t="2">quedarse.</span></span></h1>
 <p class="lead ent" style="--i:3" data-t="3">Cadenas, zarcillos, anillos y pulseras en oro 18k. También vendemos relojes y reparamos tus prendas. Nuestra oficina está en El Rosal, Caracas, y también atendemos en La Guaira, Venezuela.</p>
 <div class="row ent" style="--i:4"><a class="btn mag" href="#coleccion">Ver la colección</a><a class="btn g mag" data-wa="Hola Lira’s Joyería, quiero hacer un pedido." href="#" target="_blank" rel="noopener">{{WA}}Escribir por WhatsApp</a></div>
-<div class="hint ent" style="--i:6" aria-hidden="true">Desliza</div>
+<div class="hint ent" style="--i:6" aria-hidden="true"><span>Desliza</span><i class="mse"></i></div>
 </div>
 <div class="wprog" id="wprog" aria-hidden="true"></div>
 </div>
@@ -138,7 +138,7 @@
 
 <footer class="ft">
 <span class="wm" id="fwm" aria-hidden="true">Lira’s Jewelry</span>
-<div class="ft-row"><p>© <span id="yr">2026</span> Lira’s Joyería · El Rosal, Caracas · La Guaira, Venezuela</p><nav aria-label="Enlaces"><a data-ig href="https://www.instagram.com/liras_joyeria/" target="_blank" rel="noopener noreferrer">Instagram</a><a data-wa="Hola Lira’s Joyería, quiero información." href="#" target="_blank" rel="noopener">WhatsApp</a><a href="#inicio">Volver arriba</a></nav></div>
+<div class="ft-row"><p>© <span id="yr">2026</span> Lira’s Joyería · El Rosal, Caracas · La Guaira, Venezuela</p><nav aria-label="Enlaces"><a data-ig href="https://www.instagram.com/liras_joyeria/" target="_blank" rel="noopener noreferrer">Instagram</a><a data-wa="Hola Lira’s Joyería, quiero información." href="#" target="_blank" rel="noopener">WhatsApp</a><a href="#inicio">Volver arriba</a><button type="button" class="ftl" id="staff">Acceso del equipo</button></nav></div>
 </footer>
 
 <a class="fab" id="fl" data-wa="Hola Lira’s Joyería, quiero información." href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><span aria-hidden="true">Escríbenos</span>{{WAL}}</a>
@@ -153,3 +153,12 @@
 <a class="btn" id="lbw" href="#" target="_blank" rel="noopener">{{WA}}Consultar esta pieza</a>
 <button class="lbn n" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
 </div>
+
+<div class="adm" id="adm" role="dialog" aria-modal="true" aria-label="Panel de administración" aria-hidden="true" inert>
+<div class="adm-in">
+<div class="adm-hd"><h2>Panel <em>de Lira’s</em></h2><div class="aga"><button type="button" class="btn g s" id="admOut" hidden>Salir<span class="lg"> de la cuenta</span></button><button type="button" class="btn g s" id="admX">Cerrar</button></div></div>
+<div id="admLogin"><p class="adm-p">Entra para cambiar fotos, precios, textos y contacto de la página. Lo que publiques lo ven todos los visitantes.</p><label class="af"><span>Usuario</span><input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label class="af"><span>Clave</span><input id="lp" type="password" autocomplete="current-password"></label><button type="button" class="btn" id="admIn">Entrar</button><p class="adm-st" id="admMsg" role="status"></p></div>
+<div id="admEd" hidden><div class="adm-tabs" id="admTabs" role="tablist"></div><div id="admBody"></div></div>
+</div>
+</div>
+<div class="adm-bar" id="admBar" aria-hidden="true"><button type="button" class="btn" id="admSave" disabled>Publicar<span class="lg"> cambios</span></button><button type="button" class="btn g" id="admCopy">Copiar<span class="lg"> respaldo</span></button><button type="button" class="btn g" id="admReset">Descartar<span class="lg"> cambios</span></button><p class="adm-st" id="admSt" role="status">Sin cambios por publicar</p></div>
