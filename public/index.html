@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/cardo-italic.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
-<script>(function(d){d.classList.add("js");if(!matchMedia("(prefers-reduced-motion:reduce)").matches)d.classList.add("w3d");setTimeout(function(){d.classList.add("ld")},4000)})(document.documentElement)</script>
+<script>(function(d){d.classList.add("js");setTimeout(function(){d.classList.add("ld")},4000)})(document.documentElement)</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"JewelryStore","name":"Lira’s Joyería","description":"Oro 18k, relojes y reparaciones. El Rosal, Caracas y La Guaira, Venezuela.","areaServed":["Caracas","La Guaira"],"address":{"@type":"PostalAddress","addressLocality":"El Rosal, Caracas","addressCountry":"VE"},"sameAs":["https://www.instagram.com/liras_joyeria/"]}</script>
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
@@ -56,7 +56,7 @@ ul{padding:0;list-style:none}
 .wrap{max-width:1240px;margin:auto;padding-inline:clamp(1rem,4vw,2rem)}
 
 /* ───────── tipografía ───────── */
-h2,h3,.brand,.btn,.seg button,.tape,.wm,.cap b,.nm h3,.mnav a,.stp{font-family:var(--disp);font-weight:400;text-transform:uppercase}
+h2,h3,.brand,.btn,.seg button,.tape,.wm,.nm h3,.mnav a{font-family:var(--disp);font-weight:400;text-transform:uppercase}
 h2{font-size:clamp(2.7rem,7.2vw,5.6rem);line-height:.94;letter-spacing:.005em;margin:1.1rem 0 1.1rem;text-wrap:balance}
 .sf{font-family:var(--acc);font-style:italic;font-weight:400;color:var(--gold-hi);text-transform:none;letter-spacing:0;text-shadow:0 0 22px rgba(216,180,90,.55)}
 .kick{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
@@ -102,57 +102,69 @@ h2{font-size:clamp(2.7rem,7.2vw,5.6rem);line-height:.94;letter-spacing:.005em;ma
 .js.ld .ent{opacity:1;translate:0 0;scale:1;filter:none}
 .js .nav.ent{translate:-50% -28px;filter:none}.js.ld .nav.ent{translate:-50% 0}
 
-/* ───────── mundo 3D: la cámara vuela por la colección al hacer scroll ───────── */
-.world{position:relative}
-.w3d .world{height:360vh}
-.stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--fg)}
-.w3d .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0;perspective:900px}
-.js .stage::before{content:"";position:absolute;inset:0;z-index:7;background:var(--bg);pointer-events:none;transition:opacity 1.6s var(--sp) .1s}.js.ld .stage::before{opacity:0}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-html:not(.w3d) .stage{display:flex;flex-direction:column}
-html:not(.w3d) .hero{order:1}
-.scene{position:relative;z-index:2;order:2;display:grid;gap:3.5rem;justify-items:center;padding:1rem 1rem 6rem}
-.scene .o:not(.cap){display:none}
-.w3d .scene{position:absolute;inset:0;z-index:auto;display:block;padding:0;transform-style:preserve-3d}
-.w3d .scene .o{display:block;position:absolute;left:50%;top:50%;opacity:0;visibility:hidden;will-change:transform,opacity}
-.w3d .scene .o.dot{will-change:auto}
-.bg{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),radial-gradient(90% 70% at 50% 112%,#04241a,transparent 70%),var(--bg)}
-.bg::before,.bg::after{content:"";position:absolute;width:75vmax;height:75vmax;border-radius:50%;will-change:transform}
-.bg::before{left:-14vmax;top:-26vmax;background:radial-gradient(circle,rgba(20,200,138,.34),transparent 62%);transform:translate3d(calc(var(--px,0)*30px),calc(var(--p,0)*26vh),0)}
-.bg::after{right:-20vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(6,84,59,.62),transparent 62%);transform:translate3d(calc(var(--px,0)*-30px),calc(var(--p,0)*-22vh),0)}
-.floor{position:absolute;left:-50%;right:-50%;bottom:-4%;height:60%;transform:perspective(520px) rotateX(74deg);transform-origin:50% 100%;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(to top,#000 5%,transparent 80%);mask:linear-gradient(to top,#000 5%,transparent 80%)}
-.floor i{position:absolute;left:0;right:0;top:-72px;bottom:0;background-image:linear-gradient(rgba(20,200,138,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(20,200,138,.3) 1px,transparent 1px);background-size:72px 72px;transform:translate3d(0,var(--fl,0px),0);will-change:transform}
-.dot{border-radius:50%;background:#f1d68f;box-shadow:0 0 8px rgba(241,214,143,.7)}
-.dot.e{background:#4ff0b4;box-shadow:0 0 8px rgba(20,200,138,.8)}
-.hero{position:relative;z-index:5;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.7rem,2.2vh,1.4rem);text-align:center;padding:6rem 1.2rem 4rem}
-.w3d .hero{position:absolute;inset:0;min-height:0;padding:5.2rem 1.2rem calc(9rem + env(safe-area-inset-bottom,0px));pointer-events:none;will-change:transform,opacity}
-.w3d .hero>*{pointer-events:auto}
-.wel{font-size:clamp(1.35rem,3.6vw,2.2rem);line-height:1;rotate:-3deg;color:var(--gold-hi)}
-.hero h1{font:400 min(16.5vw,17vh)/.98 var(--disp);letter-spacing:.005em;text-transform:uppercase;display:grid;justify-items:center;max-width:100%;color:var(--fg)}
+/* ───────── portada: una presentación de piezas que avanza sola (no depende del scroll) ───────── */
+.cover{position:relative;display:flex;min-height:100vh;min-height:100svh;overflow:hidden;background:var(--bg);color:var(--fg)}
+.js .cover::before{content:"";position:absolute;inset:0;z-index:7;background:var(--bg);pointer-events:none;transition:opacity 1.6s var(--sp) .1s}.js.ld .cover::before{opacity:0}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cv-bg{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px),radial-gradient(90% 70% at 50% 112%,#04241a,transparent 70%),var(--bg)}
+.cv-bg::before,.cv-bg::after{content:"";position:absolute;width:75vmax;height:75vmax;border-radius:50%;will-change:transform}
+.cv-bg::before{left:-14vmax;top:-26vmax;background:radial-gradient(circle,rgba(20,200,138,.3),transparent 62%);animation:drA 26s ease-in-out infinite alternate}
+.cv-bg::after{right:-20vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(6,84,59,.6),transparent 62%);animation:drB 31s ease-in-out infinite alternate}
+@keyframes drA{to{transform:translate3d(7vmax,5vmax,0)}}
+@keyframes drB{to{transform:translate3d(-6vmax,-4vmax,0)}}
+.cv-in{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:1.7rem;padding:5.4rem 1.1rem 2.6rem}
+.hero{position:relative;z-index:5;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:clamp(.7rem,2vh,1.3rem)}
+.wel{font-size:clamp(1.35rem,3.6vw,2.2rem);line-height:1;rotate:-3deg;transform-origin:left center;color:var(--gold-hi)}
+.hero h1{font:400 min(15.4vw,8.2svh,7rem)/.98 var(--disp);letter-spacing:.005em;text-transform:uppercase;display:grid;justify-items:start;max-width:100%;color:var(--fg)}
 .hero h1>span{display:block;white-space:nowrap}
+.hero h1{margin-bottom:.7rem}
 .ln2{position:relative}
 .ln2 .sf{display:block;font-size:.5em;line-height:1;rotate:-4deg;margin:-.4em 0 0;white-space:nowrap;color:var(--gold);text-shadow:0 2px 14px rgba(5,8,7,.85),0 0 30px rgba(216,180,90,.55);animation:fk 7s linear 2.2s infinite}
 @keyframes fk{0%,17%,20%,23%,52%,55%,100%{opacity:1}18.5%,21.5%,53.5%{opacity:.55}}
-.lead,.cap p,.sub{text-wrap:balance}
-.lead{color:#cfcabb;font-size:clamp(1rem,1.7vw,1.2rem);max-width:31em;line-height:1.55}
-.hero .row{margin-top:.4rem}
-.hint,.wprog{display:none}
-.w3d .hint{display:grid}.w3d .wprog{display:block}
-.hint{position:absolute;left:0;right:0;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));justify-items:center;gap:.85rem;font:700 clamp(1.1rem,1.6vw,1.45rem)/1 var(--sans);letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--fg);text-shadow:0 2px 16px rgba(5,8,7,.95),0 0 24px rgba(216,180,90,.4)}
-.hint .mse{position:relative;display:block;width:clamp(32px,2.7vw,40px);height:clamp(54px,4.6vw,68px);border:2.5px solid var(--gold);border-radius:999px;box-shadow:0 0 24px -4px rgba(216,180,90,.65),inset 0 0 16px -6px rgba(216,180,90,.7)}
-.hint .mse::after{content:"";position:absolute;left:50%;top:11px;width:6px;height:13px;margin-left:-3px;border-radius:6px;background:var(--gold-hi);box-shadow:0 0 10px var(--gold);animation:hn 1.9s var(--sp) infinite}
-@keyframes hn{0%{transform:translateY(0);opacity:0}22%{opacity:1}72%{transform:translateY(22px);opacity:1}100%{transform:translateY(30px);opacity:0}}
-.wprog{position:absolute;right:18px;top:50%;height:120px;width:3px;translate:0 -50%;background:rgba(255,255,255,.18);z-index:6;border-radius:3px}
-.wprog::after{content:"";position:absolute;inset:0;border-radius:3px;background:var(--gold);box-shadow:0 0 10px var(--gold);transform-origin:top;transform:scaleY(var(--p,0))}
-.cap{text-align:center;width:min(92vw,900px)}
-.stp{display:block;font:600 .8rem/1 var(--sans);letter-spacing:.2em;color:var(--gold-hi);margin-bottom:1rem}
-.cap h2{font-size:clamp(4rem,min(23vw,17vh),11rem);line-height:.9;letter-spacing:.005em;margin:0;color:var(--fg)}
-.cap h2 b{color:var(--gold)}
-.cap p{margin:1rem auto 0;color:#cfcabb;font-size:clamp(1rem,2vw,1.25rem);max-width:28em}
-.cap .row{margin-top:1.4rem;pointer-events:auto}
-.pc{width:clamp(130px,21vw,250px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;border:1px solid rgba(216,180,90,.5);box-shadow:0 0 70px -12px rgba(20,200,138,.45),0 30px 60px -20px #000}
-.pc img{width:100%;height:100%;object-fit:cover}
-.gem svg,.ring svg,.chain svg{display:block;filter:drop-shadow(0 0 24px rgba(20,200,138,.4))}
+.lead,.sub{text-wrap:balance}
+.lead{order:5;color:#cfcabb;font-size:clamp(1rem,1.7vw,1.2rem);max-width:31em;line-height:1.55}
+.hero .row{margin-top:.4rem;justify-content:flex-start}
+/* presentación */
+.show{order:-1;position:relative;z-index:3;margin:0 auto;width:100%;max-width:440px;height:clamp(300px,45svh,520px)}
+.show::before{content:"";position:absolute;inset:3% -2.5% -3% 3.5%;border:1px solid rgba(216,180,90,.32);border-radius:32px;rotate:2.5deg;pointer-events:none}
+.frame{position:absolute;inset:0;border-radius:28px;overflow:hidden;isolation:isolate;background:#000;border:1px solid rgba(216,180,90,.55);box-shadow:0 0 90px -16px rgba(20,200,138,.5),0 40px 80px -30px rgba(0,0,0,.9);touch-action:pan-y}
+.frame::before{content:"";position:absolute;inset:0 0 auto;height:96px;z-index:3;pointer-events:none;background:linear-gradient(rgba(5,8,7,.55),transparent)}
+.sl{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s}
+.sl.on{opacity:1;visibility:visible;transition:opacity .9s var(--ease),visibility 0s}
+.sl img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.07);transition:transform 0s .9s}
+.sl.on img{transform:scale(1);transition:transform 7s cubic-bezier(.2,.6,.3,1)}
+.sl figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;padding:5rem 5.6rem 1.35rem 1.35rem;background:linear-gradient(to top,rgba(5,8,7,.94),rgba(5,8,7,.6) 58%,transparent)}
+.sl figcaption>*{opacity:0;translate:0 14px;transition:opacity .4s,translate .4s}
+.sl.on figcaption>*{opacity:1;translate:0 0;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.sl.on figcaption>:nth-child(1){transition-delay:.3s}.sl.on figcaption>:nth-child(2){transition-delay:.38s}.sl.on figcaption>:nth-child(3){transition-delay:.46s}.sl.on figcaption>:nth-child(4){transition-delay:.54s}
+.sl .no{font:700 .72rem/1 var(--sans);letter-spacing:.22em;color:var(--gold-hi);margin-bottom:.6rem}
+.sl b{font:400 clamp(2rem,3.1vw,2.7rem)/.95 var(--disp);text-transform:uppercase;color:var(--fg)}
+.sl .cph{margin-top:.5rem;font-size:.95rem;line-height:1.4;color:#e4dfcf;max-width:22em;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sl figcaption a{display:inline-flex;align-items:center;gap:.45rem;margin-top:.85rem;padding-bottom:.3rem;font:700 .74rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi);border-bottom:1px solid rgba(216,180,90,.5);transition:gap .3s var(--ease),color .2s}
+.sl figcaption a:hover{gap:.8rem;color:#fff}
+.sl figcaption a i{font-style:normal}
+.bars,.shn{display:none}
+.js .bars{position:absolute;z-index:4;left:14px;right:14px;top:14px;display:flex;gap:6px}
+.js .shn{position:absolute;z-index:4;right:14px;bottom:16px;display:flex;gap:8px}
+.bars button{flex:1;height:20px;display:grid;align-items:center;padding:0;background:none;border:0;cursor:pointer}
+.bars button i{position:relative;display:block;height:3px;border-radius:3px;overflow:hidden;background:rgba(255,255,255,.3)}
+.bars button i::after{content:"";position:absolute;inset:0;background:var(--gold-hi);transform-origin:left;transform:scaleX(0)}
+.bars button.done i::after{transform:scaleX(1)}
+.bars button.cur i::after{animation:bar 5.4s linear forwards}
+.show.pz .bars button.cur i::after{animation-play-state:paused}
+.show.still .bars button.cur i::after{animation:none;transform:scaleX(1)}
+@keyframes bar{to{transform:scaleX(1)}}
+.shn button{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0;color:var(--fg);background:rgba(5,8,7,.5);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;transition:background .25s,border-color .25s,scale .25s var(--spring)}
+.shn button:hover{background:rgba(216,180,90,.3);border-color:var(--gold)}
+.shn button:active{scale:.92}
+.shn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:901px),(min-width:640px) and (max-height:600px){
+  .cv-in{grid-template-columns:minmax(0,1.08fr) minmax(0,.72fr);align-items:center;gap:clamp(2rem,5vw,5.5rem);min-height:100svh;padding:6.4rem 2.2rem 3rem}
+  .show{order:0;justify-self:end;max-width:none;height:auto;aspect-ratio:9/16;width:min(100%,calc(min(78svh,800px)*.5625))}
+  .hero h1{font-size:min(9.4vw,15.5svh,9.2rem)}
+  .lead{order:0}
+}
+@media(max-height:600px) and (min-width:640px){.cv-in{padding-top:5.4rem;padding-bottom:1.6rem}.show{width:min(100%,calc(80svh*.5625))}}
 
 /* ───────── cinta ───────── */
 .tpw{overflow:hidden;padding:1.5rem 0;margin-top:-3.4rem;position:relative;z-index:2}
@@ -329,23 +341,21 @@ body.editing [contenteditable=true]{outline:2px dashed var(--gold);outline-offse
   .hero .row .btn{flex:1 1 100%}
   .lbn{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0}
   .lbn.p{left:16px}.lbn.n{right:16px}
-  .wprog{right:10px;height:90px}
 }
-@media(max-height:760px){.hint .mse{display:none}.hint{bottom:calc(1.4rem + env(safe-area-inset-bottom,0px))}.w3d .hero{padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}}
-@media(max-height:620px){.w3d .hero{padding-top:4.6rem;gap:.45rem}.hero h1{font-size:min(14vw,15vh)}.lead{font-size:.92rem;line-height:1.4}.hint{display:none!important}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn:not(.g)::after,.ln2 .sf,.hint .mse::after,.fab::before{animation:none}
+  .btn:not(.g)::after,.ln2 .sf,.fab::before{animation:none}
   .tape .tr{animation:none}
   .js .rv{transition:opacity .25s;translate:none;scale:1;filter:none}
   .js .ent{translate:none;scale:1;filter:none;transition:opacity .5s calc(var(--i,0)*.06s)}
   .js .nav.ent{translate:-50% 0}
-  .js .stage::before{transition-duration:.5s}
-  .bg::before,.bg::after,.floor i{transform:none}
+  .js .cover::before{transition-duration:.5s}
+  .cv-bg::before,.cv-bg::after{animation:none}
+  .sl{transition:opacity .3s}.sl img,.sl.on img{transform:none;transition:none}.sl figcaption>*,.sl.on figcaption>*{opacity:1;translate:none;transition:none}
   .fab span{display:none}
 }
 @media(prefers-reduced-transparency:reduce){.nav,.edge,.lb::before,.mnav{backdrop-filter:none;-webkit-backdrop-filter:none}.nav{background:var(--bg)}.edge{display:none}.lb::before{background:#050706}.mnav{background:var(--bg)}}
-@media(prefers-contrast:more){.cap p,.lead{color:#fff}.cd,.nav{border-width:2px}}
+@media(prefers-contrast:more){.sl .cph,.lead{color:#fff}.cd,.nav{border-width:2px}}
 
 /* ───────── panel de administración: pantalla completa, pestañas y barra para publicar ───────── */
 .ftl{font:inherit;color:inherit;padding:.5rem 0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.22);cursor:pointer;transition:color .25s,text-decoration-color .25s}
@@ -466,43 +476,27 @@ body.editing [contenteditable=true]{outline:2px dashed var(--gold);outline-offse
 <div class="mnav" id="mn" aria-hidden="true"></div>
 
 <main>
-<section class="world" id="inicio" aria-label="Lira’s Jewelry">
-<div class="stage" id="stage">
-<div class="bg" id="bgl" aria-hidden="true"></div>
-<div class="floor" aria-hidden="true"><i id="flr"></i></div>
-
-<div class="scene" id="scene">
-<!-- fotos que vuelan hacia la cámara -->
-<div class="o pc" data-x="-.57" data-y="-.04" data-z="-820" data-ry="16" data-rz="-7"><img data-wp="logo" src="img/logo.jpg" alt="Logo Lira’s Jewelry en dorado sobre terciopelo verde" width="720" height="1280" decoding="async" fetchpriority="low"></div>
-<div class="o pc" data-x=".58" data-y=".1" data-z="-980" data-ry="-16" data-rz="6"><img data-wp="cadenas:0" src="img/t/cadenas-01.jpg" alt="" width="720" height="1280" decoding="async" fetchpriority="low"></div>
-
-<div class="o cap" data-z="-1100" data-fo="1"><span class="stp">01 / 03</span><h2 data-t="110">Cadenas.</h2><p data-t="111">Cada pieza tiene su largo y su peso.</p></div>
-
-<div class="o pc" data-x="-.58" data-y=".06" data-z="-1700" data-ry="16" data-rz="-6"><img data-wp="cadenas:1" src="img/t/cadenas-02.jpg" alt="" width="720" height="1280" decoding="async" fetchpriority="low"></div>
-<div class="o gem" data-x=".3" data-y="-.27" data-z="-1500" data-spin="540"><svg width="150" height="150" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8dffd8"/><stop offset=".5" stop-color="#14c88a"/><stop offset="1" stop-color="#06543b"/></linearGradient><linearGradient id="gm2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14c88a"/><stop offset="1" stop-color="#032c20"/></linearGradient></defs><polygon points="60,24 140,24 178,62 178,138 140,176 60,176 22,138 22,62" fill="url(#gm2)" stroke="#f1d68f" stroke-width="2.5"/><polygon points="76,56 124,56 144,76 144,124 124,144 76,144 56,124 56,76" fill="url(#gm1)" stroke="#f1d68f" stroke-opacity=".8" stroke-width="1.5"/><path d="M60 24 76 56M140 24 124 56M178 62 144 76M178 138 144 124M140 176 124 144M60 176 76 144M22 138 56 124M22 62 56 76" stroke="#f1d68f" stroke-opacity=".7" stroke-width="1.5"/><path d="M76 56 144 124M124 56 56 124" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/></svg></div>
-<div class="o pc" data-x=".58" data-y="-.08" data-z="-1950" data-ry="-16" data-rz="7"><img data-wp="anillos:0" src="img/t/anillos-01.jpg" alt="" width="720" height="1280" decoding="async" fetchpriority="low"></div>
-
-<div class="o cap" data-z="-2200" data-fo="1"><span class="stp">02 / 03</span><h2 data-t="112">Anillos.</h2><p data-t="113">Desde un aro fino hasta sellos con diseño.</p></div>
-
-<div class="o ring" data-x=".27" data-y=".26" data-z="-2400" data-spin="-200"><svg width="170" height="170" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d68f"/><stop offset=".5" stop-color="#d0a444"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><circle cx="100" cy="116" r="60" fill="none" stroke="url(#rg)" stroke-width="20"/><circle cx="100" cy="116" r="60" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-dasharray="40 340" stroke-dashoffset="-20"/><polygon points="100,26 124,48 100,72 76,48" fill="#14c88a" stroke="#f1d68f" stroke-width="3"/><path d="M100 26V72M76 48H124" stroke="#f1d68f" stroke-opacity=".6"/></svg></div>
-<div class="o pc" data-x="-.59" data-y=".1" data-z="-2650" data-ry="16" data-rz="-6"><img data-wp="pulseras:0" src="img/t/pulseras-01.jpg" alt="" width="720" height="1280" decoding="async" fetchpriority="low"></div>
-<div class="o pc" data-x=".58" data-y=".04" data-z="-2900" data-ry="-16" data-rz="6"><img data-wp="relojes:0" src="img/t/relojes-01.jpg" alt="" width="720" height="1280" decoding="async" fetchpriority="low"></div>
-
-<div class="o cap" data-z="-3300" data-fo="0"><span class="stp">03 / 03</span><h2 data-t="114">Relojes.</h2><p data-t="115">Para cada muñeca. Y si tu pieza se dañó, también la reparamos.</p><div class="row"><a class="btn mag" href="#relojes">Ver relojes</a><a class="btn g mag" href="#reparacion">Reparaciones</a></div></div>
-
-<div class="o chain" data-x=".3" data-y="-.3" data-z="-3500" data-rz="-16" data-spin="40"><svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true"><defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d68f"/><stop offset=".55" stop-color="#d0a444"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs><g fill="none" stroke="url(#rg2)" stroke-width="9"><ellipse cx="32" cy="55" rx="28" ry="17"/><ellipse cx="72" cy="55" rx="13" ry="21"/><ellipse cx="112" cy="55" rx="28" ry="17"/><ellipse cx="152" cy="55" rx="13" ry="21"/><ellipse cx="190" cy="55" rx="26" ry="17"/></g></svg></div>
-<div class="o pc" data-x="-.57" data-y="-.02" data-z="-3780" data-ry="16" data-rz="-6"><img data-wp="relojes:1" src="img/t/relojes-02.jpg" alt="" width="720" height="1280" decoding="async" fetchpriority="low"></div>
-<div class="o pc" data-x=".6" data-y=".1" data-z="-4000" data-ry="-16" data-rz="7"><img data-wp="zarcillos:0" src="img/t/zarcillos-01.jpg" alt="" width="720" height="1280" decoding="async" fetchpriority="low"></div>
-</div>
-
+<section class="cover" id="inicio" aria-label="Lira’s Jewelry">
+<div class="cv-bg" aria-hidden="true"></div>
+<div class="cv-in">
 <div class="hero" id="hero">
 <p class="wel sf ent" style="--i:1" data-t="105">Lira’s Jewelry · Caracas</p>
 <h1 class="ent" style="--i:2"><span data-t="0">Oro de 18k,</span><span class="ln2"><span data-t="1">hecho para</span><span class="sf" data-t="2">quedarse.</span></span></h1>
 <p class="lead ent" style="--i:3" data-t="3">Cadenas, zarcillos, anillos y pulseras en oro 18k. También vendemos relojes y reparamos tus prendas. Nuestra oficina está en El Rosal, Caracas, y también atendemos en La Guaira, Venezuela.</p>
 <div class="row ent" style="--i:4"><a class="btn mag" href="#coleccion">Ver la colección</a><a class="btn g mag" data-wa="Hola Lira’s Joyería, quiero hacer un pedido." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg>Escribir por WhatsApp</a></div>
-<div class="hint ent" style="--i:6" aria-hidden="true"><span>Desliza</span><i class="mse"></i></div>
 </div>
-<div class="wprog" id="wprog" aria-hidden="true"></div>
+<div class="show ent" style="--i:3" id="show" role="group" aria-roledescription="presentación" aria-label="Presentación de piezas">
+<div class="frame" id="frame">
+<figure class="sl on" aria-label="Foto 1 de 6"><img data-cv="logo:0" src="img/logo.jpg" alt="Logo Lira’s Jewelry en dorado sobre terciopelo verde" width="720" height="1280" decoding="async" fetchpriority="high"><figcaption><span class="no">01 / 06</span><b>Bienvenidos</b><span class="cph">Oro 18k · El Rosal, Caracas</span></figcaption></figure>
+<figure class="sl" aria-label="Foto 2 de 6"><img data-cv="cadenas:0" src="img/cadenas-01.jpg" alt="Cadenas de oro 18k de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">02 / 06</span><b data-t="110">Cadenas</b><span class="cph" data-t="111">Cada pieza tiene su largo y su peso.</span><a href="#cadenas">Ver cadenas<i aria-hidden="true">→</i></a></figcaption></figure>
+<figure class="sl" aria-label="Foto 3 de 6"><img data-cv="zarcillos:0" src="img/zarcillos-01.jpg" alt="Zarcillos de oro 18k de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">03 / 06</span><b data-t="120">Zarcillos</b><span class="cph" data-t="121">Zarcillos y argollas en oro 18k.</span><a href="#zarcillos">Ver zarcillos<i aria-hidden="true">→</i></a></figcaption></figure>
+<figure class="sl" aria-label="Foto 4 de 6"><img data-cv="anillos:0" src="img/anillos-01.jpg" alt="Anillos de oro 18k de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">04 / 06</span><b data-t="112">Anillos</b><span class="cph" data-t="113">Desde un aro fino hasta sellos con diseño.</span><a href="#anillos">Ver anillos<i aria-hidden="true">→</i></a></figcaption></figure>
+<figure class="sl" aria-label="Foto 5 de 6"><img data-cv="pulseras:0" src="img/pulseras-01.jpg" alt="Pulseras de oro 18k de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">05 / 06</span><b data-t="122">Pulseras</b><span class="cph" data-t="123">Pulseras en oro 18k para toda ocasión.</span><a href="#pulseras">Ver pulseras<i aria-hidden="true">→</i></a></figcaption></figure>
+<figure class="sl" aria-label="Foto 6 de 6"><img data-cv="relojes:0" src="img/relojes-01.jpg" alt="Relojes de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">06 / 06</span><b data-t="114">Relojes</b><span class="cph" data-t="115">Para cada muñeca. Y si tu pieza se dañó, también la reparamos.</span><a href="#relojes">Ver relojes<i aria-hidden="true">→</i></a></figcaption></figure>
+<div class="bars" id="bars"><button type="button" aria-label="Ver la foto 1 de 6"><i></i></button><button type="button" aria-label="Ver la foto 2 de 6"><i></i></button><button type="button" aria-label="Ver la foto 3 de 6"><i></i></button><button type="button" aria-label="Ver la foto 4 de 6"><i></i></button><button type="button" aria-label="Ver la foto 5 de 6"><i></i></button><button type="button" aria-label="Ver la foto 6 de 6"><i></i></button></div>
+<div class="shn"><button type="button" class="pv" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nx" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -646,7 +640,6 @@ const thumb=s=>s.startsWith('img/')?'img/t/'+s.slice(4):s;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches,COARSE=matchMedia('(pointer:coarse)').matches;
 const root=document.documentElement,css=n=>getComputedStyle(root).getPropertyValue(n).trim();
-const W3D=root.classList.contains('w3d');
 const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,sm=t=>{t=clamp(t);return t*t*(3-2*t)};
 root.classList.add('js');window._moved=false;
 
@@ -662,7 +655,7 @@ const DEF={};TXT.forEach(e=>DEF[e.dataset.t]=e.innerHTML);
 function syncCopies(){CP.forEach(e=>{const s=$(`[data-t="${e.dataset.c}"]`);if(s)e.innerHTML=s.innerHTML})}
 function applyText(){TXT.forEach(e=>{const v=ST.t[e.dataset.t];if(v!=null)e.innerHTML=v});syncCopies()}
 function applyCfg(){$$('[data-wa]').forEach(a=>a.href=link(a.dataset.wa));$$('[data-ig]').forEach(a=>a.href=ST.cfg.ig)}
-function worldImgs(){$$('[data-wp]').forEach(im=>{const[k,j]=im.dataset.wp.split(':');if(k==='logo')return;const p=ST.cats[k]&&ST.cats[k][+j];if(p){const s=thumb(p.s);if(im.getAttribute('src')!==s)im.src=s}})}
+function worldImgs(){$$('[data-cv]').forEach(im=>{const[k,j]=im.dataset.cv.split(':');if(k==='logo')return;const p=ST.cats[k]&&ST.cats[k][+j];if(p&&im.getAttribute('src')!==p.s)im.src=p.s})}
 
 // aparición con desenfoque al entrar en pantalla
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
@@ -737,45 +730,36 @@ document.addEventListener('click',e=>{
   if(goHash(h))e.preventDefault();
 });
 
-/* ───────── el mundo 3D: la cámara avanza con el scroll ───────── */
-const world=$('#inicio'),stage=$('#stage'),scene=$('#scene'),hero=$('#hero'),bgl=$('#bgl'),flr=$('#flr'),wprog=$('#wprog');
-let OB=[],wTop=0,wH=1;
-function measure(){VW=innerWidth;VH=innerHeight;wTop=world.getBoundingClientRect().top+scrollY;wH=Math.max(1,world.offsetHeight-stage.offsetHeight)}
-if(W3D){
-  const rnd=(a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296})(7);
-  OB=$$('.o',scene).map(el=>({el,x:+el.dataset.x||0,y:+el.dataset.y||0,z:+el.dataset.z||0,ry:+el.dataset.ry||0,rz:+el.dataset.rz||0,sp:+el.dataset.spin||0,fo:el.dataset.fo!=='0',vis:false,op:-1,dot:false}));
-  const fr=document.createDocumentFragment(),N=COARSE?34:70;
-  for(let i=0;i<N;i++){const d=document.createElement('i'),s=2+rnd()*4;d.className='o dot'+(i%3?'':' e');d.style.width=d.style.height=s.toFixed(1)+'px';d.setAttribute('aria-hidden','true');fr.appendChild(d);
-    OB.push({el:d,x:(rnd()-.5)*2.2,y:(rnd()-.5)*1.5,z:-4300+rnd()*4500,ry:0,rz:0,sp:0,fo:true,vis:false,op:-1,dot:true})}
-  scene.appendChild(fr);
-  measure();
-  const P=new Sp(0,64,16,.0003),MX=new Sp(0,50,13,.002),MY=new Sp(0,50,13,.002);let lp=-1,lmx=9,lmy=9;P.set(clamp((scrollY-wTop)/wH));
-  if(FINE)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){MX.go((e.clientX/VW-.5)*2);MY.go((e.clientY/VH-.5)*2)}},{passive:true});
-  FR.push(dt=>{
-    P.go(clamp((scrollY-wTop)/wH));P.step(dt);MX.step(dt);MY.step(dt);
-    const p=P.x,mx=MX.x,my=MY.x;
-    if(Math.abs(p-lp)<1e-5&&Math.abs(mx-lmx)<2e-4&&Math.abs(my-lmy)<2e-4)return;
-    lp=p;lmx=mx;lmy=my;
-    const cam=p*3400,ho=1-clamp((p-.012)/.09);
-    hero.style.opacity=ho.toFixed(3);hero.style.visibility=ho<.01?'hidden':'visible';
-    hero.style.transform=ho<1?`translate3d(0,${(-p*32).toFixed(2)}vh,0) scale(${(1+p*3).toFixed(3)})`:'';
-    hero.style.filter=ho<1?`blur(${((1-ho)*12).toFixed(1)}px)`:'';
-    scene.style.transform=FINE?`rotateX(${(-my*2).toFixed(2)}deg) rotateY(${(mx*2.6).toFixed(2)}deg)`:'';
-    bgl.style.setProperty('--p',p.toFixed(4));bgl.style.setProperty('--px',mx.toFixed(3));
-    flr.style.setProperty('--fl',((cam*.45)%72).toFixed(1)+'px');wprog.style.setProperty('--p',p.toFixed(4));
-    for(let i=0;i<OB.length;i++){
-      const o=OB[i],zr=o.z+cam;let a=0;
-      if(zr>-1000&&zr<700){a=sm((zr+1000)/550);if(o.fo)a*=1-sm((zr-150)/450);else if(zr>=700)a=0}
-      if(a<.004){if(o.vis){o.el.style.visibility='hidden';o.el.style.opacity='0';o.vis=false;o.op=0}continue}
-      if(!o.vis){o.el.style.visibility='visible';o.vis=true}
-      let t=`translate3d(${(o.x*VW).toFixed(1)}px,${(o.y*VH).toFixed(1)}px,${zr.toFixed(1)}px) translate(-50%,-50%)`;
-      if(o.rz)t+=` rotateZ(${o.rz}deg)`;
-      if(o.ry)t+=` rotateY(${(o.ry*clamp((-zr+300)/1000,0,1.2)).toFixed(2)}deg)`;
-      if(o.sp)t+=` rotateY(${(o.sp*p).toFixed(1)}deg)`;
-      o.el.style.transform=t;
-      if(Math.abs(a-o.op)>.004){o.el.style.opacity=a.toFixed(3);o.op=a}
-    }
-  });
+/* ───────── portada: presentación de piezas (avanza sola; no depende del scroll) ───────── */
+function measure(){VW=innerWidth;VH=innerHeight}
+const cvEl=$('#show'),CVP=new Set();
+const coverPause=(k,on)=>{on?CVP.add(k):CVP.delete(k);if(cvEl)cvEl.classList.toggle('pz',CVP.size>0)};
+if(cvEl){
+  const SL=$$('.sl',cvEl),BT=$$('#bars button',cvEl),N=SL.length,fr=$('#frame');let cur=0;
+  if(still)cvEl.classList.add('still');
+  const set=i=>{
+    cur=(i+N)%N;
+    SL.forEach((s,k)=>{s.classList.toggle('on',k===cur);s.setAttribute('aria-hidden',k===cur?'false':'true')});
+    BT.forEach((b,k)=>{b.classList.toggle('done',k<cur);b.classList.remove('cur');b.removeAttribute('aria-current')});
+    void cvEl.offsetWidth; // reinicia la barra de tiempo
+    BT[cur].classList.add('cur');BT[cur].setAttribute('aria-current','true');
+  };
+  BT.forEach((b,k)=>b.onclick=()=>set(k));
+  $('.pv',cvEl).onclick=()=>set(cur-1);$('.nx',cvEl).onclick=()=>set(cur+1);
+  $('#bars').addEventListener('animationend',e=>{if(e.animationName==='bar'&&e.target.closest('button')===BT[cur])set(cur+1)});
+  // se detiene con el cursor encima, con el teclado dentro, con la pestaña oculta o con la portada fuera de pantalla
+  cvEl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')coverPause('hover',true)});
+  cvEl.addEventListener('pointerleave',()=>coverPause('hover',false));
+  cvEl.addEventListener('focusin',()=>coverPause('focus',true));cvEl.addEventListener('focusout',()=>coverPause('focus',false));
+  cvEl.addEventListener('keydown',e=>{if(e.key==='ArrowRight')set(cur+1);else if(e.key==='ArrowLeft')set(cur-1)});
+  document.addEventListener('visibilitychange',()=>coverPause('tab',document.hidden));
+  if('IntersectionObserver'in window)new IntersectionObserver(([e])=>coverPause('off',!e.isIntersecting),{threshold:.2}).observe(cvEl);
+  // en el celular: se desliza el dedo para cambiar de foto y mantenerla presionada la detiene
+  let x0=0,y0=0;
+  fr.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;if(e.pointerType!=='mouse')coverPause('hold',true)});
+  fr.addEventListener('pointerup',e=>{coverPause('hold',false);const dx=e.clientX-x0,dy=e.clientY-y0;if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4)set(cur+(dx<0?1:-1))});
+  fr.addEventListener('pointercancel',()=>coverPause('hold',false));
+  setTimeout(()=>set(0),700); // empieza cuando se levanta el telón de carga
 }
 
 /* ───────── tarjetas: inclinación con resortes y brillo que sigue al cursor ───────── */
@@ -993,7 +977,7 @@ const adm=$('#adm'),admBar=$('#admBar'),admSave=$('#admSave');
 const GR=[
  ['Inicio',[[105,'Frase pequeña sobre el título'],[0,'Título · línea 1'],[1,'Título · línea 2'],[2,'Título · línea 2 (letra dorada)'],[3,'Texto de presentación']]],
  ['Cinta dorada',[[100,'Palabra 1'],[101,'Palabra 2'],[102,'Palabra 3'],[103,'Palabra 4'],[104,'Palabra 5']]],
- ['Recorrido 3D del inicio',[[110,'Cadenas · título'],[111,'Cadenas · frase'],[112,'Anillos · título'],[113,'Anillos · frase'],[114,'Relojes · título'],[115,'Relojes · frase']]],
+ ['Presentación del inicio',[[110,'Cadenas · título'],[111,'Cadenas · frase'],[120,'Zarcillos · título'],[121,'Zarcillos · frase'],[112,'Anillos · título'],[113,'Anillos · frase'],[122,'Pulseras · título'],[123,'Pulseras · frase'],[114,'Relojes · título'],[115,'Relojes · frase']]],
  ['Colección',[[106,'Etiqueta pequeña'],[107,'Título · línea 1'],[108,'Título · línea 2'],[109,'Texto bajo el título'],[4,'Cadenas · título'],[5,'Cadenas · texto'],[6,'Zarcillos · título'],[7,'Zarcillos · texto'],[8,'Anillos · título'],[9,'Anillos · texto'],[10,'Pulseras · título'],[11,'Pulseras · texto'],[12,'Billeteras · título'],[13,'Billeteras · texto']]],
  ['Relojes',[[116,'Etiqueta pequeña'],[14,'Título'],[15,'Texto']]],
  ['Reparaciones',[[117,'Etiqueta pequeña'],[16,'Título'],[18,'Servicio 1 · título'],[19,'Servicio 1 · texto'],[20,'Servicio 2 · título'],[21,'Servicio 2 · texto'],[22,'Servicio 3 · título'],[23,'Servicio 3 · texto'],[24,'Servicio 4 · título'],[25,'Servicio 4 · texto'],[17,'Recuadro dorado · texto']]],
@@ -1042,7 +1026,7 @@ function fotosUI(B){
   const L=ST.cats[ACAT];
   const top=mk('div','adm-top');top.append(mk('p','adm-p',L.length?L.length+' pieza(s) en '+LAB[ACAT]+'. Cambia el nombre, el precio, los gramos o el orden; se ve al instante detrás del panel.':'Esta categoría todavía no tiene fotos.'));
   const add=mk('button','btn s');add.type='button';add.innerHTML=ICO.pl;add.append(' Agregar fotos');add.querySelector('svg').style.cssText='width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round';add.onclick=()=>addTo(ACAT);top.append(add);top.firstChild.style.margin='0';B.append(top);
-  if(['cadenas','anillos','relojes'].includes(ACAT)){const n=mk('div','adm-note','La primera foto de Cadenas, de Anillos y de Relojes es la que vuela en el recorrido 3D del inicio. Si quieres cambiarla, muévela al primer lugar.');B.append(n)}
+  if(['cadenas','zarcillos','anillos','pulseras','relojes'].includes(ACAT)){const n=mk('div','adm-note','La primera foto de Cadenas, Zarcillos, Anillos, Pulseras y Relojes es la que sale en la presentación de la portada del inicio. Si quieres cambiarla, muévela al primer lugar.');B.append(n)}
   L.forEach((p,j)=>B.append(prow(p,j,L)));
 }
 function prow(p,j,L){
@@ -1137,7 +1121,7 @@ function initAdmin(){
   const sv=()=>root.style.setProperty('--adm',bar.offsetHeight+'px');sv();new ResizeObserver(sv).observe(bar);
   const a1=$('#a1',bar);
   $('#a2',bar).onclick=openAdm;$('#a3',bar).onclick=publish;
-  a1.onclick=()=>{const on=!document.body.classList.contains('editing');document.body.classList.toggle('editing',on);TXT.forEach(e=>e.contentEditable=on);a1.textContent=on?'✓ Salir de edición':'✎ Editar en la página';say(on?'Toca cualquier texto de la página para editarlo':'Modo administradora')};
+  a1.onclick=()=>{const on=!document.body.classList.contains('editing');document.body.classList.toggle('editing',on);coverPause('edit',on);TXT.forEach(e=>e.contentEditable=on);a1.textContent=on?'✓ Salir de edición':'✎ Editar en la página';say(on?'Toca cualquier texto de la página para editarlo':'Modo administradora')};
   TXT.forEach(e=>{e.addEventListener('input',()=>{ST.t[e.dataset.t]=e.innerHTML;syncCopies();dirty()});e.addEventListener('paste',v=>{v.preventDefault();document.execCommand('insertText',false,(v.clipboardData||window.clipboardData).getData('text'))})});
   // botones "agregar fotos" por categoría, dentro de la página
   for(const k in LAB){const row=$(`[data-addrow="${k}"]`),b=document.createElement('button');b.className='btn addp';b.textContent='+ Agregar fotos a '+LAB[k];b.onclick=()=>addTo(k);row&&row.appendChild(b)}
