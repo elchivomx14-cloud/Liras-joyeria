@@ -14,13 +14,16 @@ async function session(req, env) {
 const csrfOf = (env, sid) => hmac(env.SESSION_SECRET, 'csrf.' + sid);
 async function guard(req, env) { const sid = await session(req, env); if (!sid) return null; return same(req.headers.get('X-CSRF') || '', await csrfOf(env, sid)) ? sid : null; }
 const plain = (s, n) => String(s ?? '').replace(/[<>]/g, '').trim().slice(0, n);
+const gramos = v => { v = String(v ?? '').trim().replace(',', '.'); return /^\d{1,4}(\.\d{1,2})?$/.test(v) && +v > 0 ? String(+v) : ''; };
 function limpiar(j) {
   const o = { cats: {}, t: {}, cfg: {} };
   for (const k of ['cadenas', 'zarcillos', 'anillos', 'pulseras', 'billeteras', 'relojes']) {
     o.cats[k] = [];
     for (const p of (Array.isArray(j?.cats?.[k]) ? j.cats[k] : [])) {
       if (!p || !/^(img\/[A-Za-z0-9_.-]+|uploads\/[a-f0-9]{16}\.jpg)$/.test(String(p.s || ''))) continue;
-      o.cats[k].push({ s: p.s, n: plain(p.n, 120) || 'Pieza', p: plain(p.p, 40) });
+      const it = { s: p.s, n: plain(p.n, 120) || 'Pieza', p: plain(p.p, 40) };
+      const g = gramos(p.g); if (g) it.g = g;
+      o.cats[k].push(it);
     }
   }
   for (const [i, v] of Object.entries(j?.t && typeof j.t === 'object' ? j.t : {})) {
