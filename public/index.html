@@ -465,37 +465,492 @@ body.editing [contenteditable=true]{outline:2px dashed var(--gold);outline-offse
 .adm input[aria-invalid=true]{border-color:#e07a6a;box-shadow:0 0 0 3px rgba(224,122,106,.18)}
 @media(max-width:700px){.prw .fl.g3{grid-template-columns:1fr 1fr}.prw .fl.g3>:first-child{grid-column:1/-1}}
 @media(max-width:560px){.prw .fl.g3{grid-template-columns:1fr 1fr}}
+
+/* ═════════ tienda: menú con desplegable, buscador, filtros, etiquetas y detalle ═════════ */
+.nav{width:min(1180px,calc(100% - 24px))}
+.nav nav{gap:1.15rem;align-items:center;white-space:nowrap}
+.dd{position:relative}
+.ddb{position:relative;display:inline-flex;align-items:center;gap:.3rem;padding:.3rem 0;font:inherit;font-weight:600;color:inherit;transition:color .25s}
+.ddb svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:rotate .35s var(--ease)}
+.dd.open .ddb svg{rotate:180deg}
+.ddb:hover,.ddb.act,.dd.open .ddb{color:var(--fg)}
+.ddb.act::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.ddm{position:absolute;top:calc(100% + 20px);left:50%;translate:-50% 8px;width:min(440px,90vw);padding:.55rem;display:grid;grid-template-columns:1fr 1fr;gap:.25rem;border-radius:24px;background:rgba(8,12,10,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(216,180,90,.34);box-shadow:0 34px 60px -30px #000;opacity:0;visibility:hidden;transition:opacity .25s,translate .35s var(--ease),visibility 0s .25s}
+.dd.open .ddm{opacity:1;visibility:visible;translate:-50% 0;transition-delay:0s}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-22px;height:22px}
+.nav nav .ddm a{display:flex;align-items:center;gap:.75rem;padding:.5rem;border-radius:18px;color:var(--fg);font-size:.95rem}
+.nav nav .ddm a:hover,.nav nav .ddm a:focus-visible{background:rgba(216,180,90,.13)}
+.ddm img{width:46px;height:46px;border-radius:13px;object-fit:cover;flex:none;background:var(--black-2)}
+.ddm span{display:grid;gap:.15rem;line-height:1.1;font-weight:700}
+.ddm small{font-weight:500;color:var(--mu);font-size:.74rem}
+.srb{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;color:var(--fg);transition:background-color .3s,color .3s,border-color .3s}
+.srb svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.srb:hover,.srb:focus-visible{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+@media(min-width:901px) and (max-width:1180px){.nav .wan span{display:none}.nav .wan svg{display:block}.nav .btn.s.wan{width:40px;height:40px;padding:0}.nav .btn.navadm{padding:.5rem .95rem}.navadm .l1{display:none}.navadm .l2{display:inline}.nav nav{gap:.9rem;font-size:.82rem}}
+@media(max-width:900px){.srb{margin-left:auto}.nav .btn.wan{margin-left:0}}
+@media(max-width:480px){.srb{width:38px;height:38px}}
+
+/* menú del celular: nueve entradas caben sin cortarse */
+.mnav{overflow-y:auto;justify-content:flex-start;padding-top:calc(88px + var(--adm,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.mnav a:not(.btn){font-size:clamp(1.9rem,8.6vw,2.9rem);line-height:1.08}
+.mnav a.act{color:var(--gold-hi)}
+.mnb{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:20px}
+.mnb .btn{margin:0;align-self:flex-start;font-size:1.05rem;translate:0 18px;opacity:0;transition:translate .6s var(--ease),opacity .5s}
+.mnav.open .mnb .btn{translate:0 0;opacity:1;transition-delay:calc(var(--i)*40ms + 80ms)}
+.mnb .btn svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mnb .btn:not(.g){color:var(--ink)}
+.mnb .btn.g{color:var(--gold-hi)}
+
+/* categorías con foto */
+.ctg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ct{display:block;aspect-ratio:3/4;color:var(--fg)}
+.ct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--sp),filter .5s}
+.ct .ctn{position:absolute;left:0;right:0;bottom:0;z-index:1;display:grid;gap:.3rem;padding:3rem .95rem .95rem;background:linear-gradient(transparent,rgba(5,8,7,.94) 78%)}
+.ct b{font:400 1.4rem/1 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.ct small{font:600 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
+.ct>svg{position:absolute;z-index:3;right:.7rem;top:.7rem;width:36px;height:36px;padding:10px;border-radius:50%;background:rgba(5,8,7,.6);border:1px solid var(--ln);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:background-color .3s,color .3s,border-color .3s}
+@media(hover:hover){.ct:hover img{transform:scale(1.07)}.ct:hover>svg{background:var(--gold);color:var(--ink);border-color:var(--gold)}}
+@media(max-width:1000px){.ctg{grid-template-columns:repeat(3,minmax(0,1fr))}.ct{aspect-ratio:4/5}}
+@media(max-width:560px){.ctg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ct b{font-size:1.15rem}.ct .ctn{padding:2.4rem .75rem .8rem}}
+
+/* filtros y orden */
+.tb{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;align-items:center;justify-content:space-between;margin:0 0 1.2rem;padding:.55rem;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid rgba(216,180,90,.22)}
+.tb[hidden]{display:none}
+.tbf{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:0 1rem;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.04);font:600 .82rem/1 var(--sans);letter-spacing:.05em;color:var(--fg);transition:background-color .25s,color .25s,border-color .25s}
+.chip small{color:var(--mu);font-size:.72rem;font-weight:700}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#f1d68f,#d0a444);color:var(--ink);border-color:transparent}
+.chip[aria-pressed=true] small{color:rgba(19,14,2,.65)}
+.tbs{display:flex;align-items:center;gap:.6rem;font:600 .7rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.tbs select{font:600 .9rem var(--sans);letter-spacing:.01em;text-transform:none;color:var(--fg);min-height:40px;max-width:100%;padding:.55rem 2.2rem .55rem 1rem;border-radius:999px;border:1px solid var(--ln);background:#0b100e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8b45a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .7rem center/16px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.tbs select:hover{border-color:var(--gold)}
+.tbs select option{background:#0b100e;color:var(--fg)}
+.emp{grid-column:1/-1;text-align:center;color:var(--mu);padding:2.4rem 1rem;max-width:34em;margin-inline:auto}
+.emp .lnk{display:inline;margin:0 0 0 .3rem;font-size:inherit;background:none;border:0;padding:0;color:var(--gold-hi);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media(max-width:620px){.tb{padding:.5rem}.tbf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-.1rem;padding-bottom:2px;max-width:100%}.tbf::-webkit-scrollbar{display:none}.chip{flex:none}.tbs{width:100%}.tbs select{flex:1}}
+
+/* etiquetas y datos en la tarjeta */
+.tg{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
+.tg b{display:inline-flex;align-items:center;gap:.3rem;padding:.4rem .7rem;border-radius:999px;font:700 .66rem/1 var(--sans);letter-spacing:.15em;text-transform:uppercase}
+.t-nw{background:linear-gradient(180deg,#f1d68f,#d0a444);color:var(--ink)}
+.t-ag{background:rgba(244,239,227,.94);color:#2a2418}
+.t-ft{background:rgba(5,8,7,.72);border:1px solid rgba(216,180,90,.65);color:var(--gold-hi);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.t-ft svg{width:11px;height:11px;fill:currentColor}
+.ph.so img{filter:grayscale(.65) brightness(.6)}
+.mat{margin-top:.3rem;font-size:.82rem;line-height:1.3;color:var(--mu);overflow-wrap:anywhere}
+
+/* detalle de la pieza (visor) */
+.lb{flex-direction:row;overflow-y:auto;overscroll-behavior:contain}
+.lbn,.lbx{position:fixed}
+.lbm{margin:auto;width:min(1120px,100%);display:flex;flex-direction:column;align-items:center;gap:20px;padding:34px 0 92px}
+.lbv{display:flex;flex-direction:column;align-items:center;gap:12px;flex:none;max-width:100%}
+.lbd{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;width:100%;max-width:520px;min-width:0}
+.lbk{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
+.lbtg:empty,.lbk:empty{display:none}
+.lbtg .tg{position:static;flex-direction:row;flex-wrap:wrap;pointer-events:auto}
+.lb h4{text-align:left;font-size:clamp(2rem,4vw,3rem)}
+.lbp{font:600 1.5rem/1 var(--sans);letter-spacing:.03em;color:var(--gold-hi);font-variant-numeric:tabular-nums}
+.lbdsc{white-space:pre-line;color:rgba(244,239,227,.86);line-height:1.6;overflow-wrap:anywhere}
+.lbs{width:100%;margin:.3rem 0 .6rem;border-top:1px solid var(--ln)}
+.lbs:empty{display:none}
+.lbs div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.72rem 0;border-bottom:1px solid var(--ln)}
+.lbs dt{font:600 .7rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.lbs dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.lb .zh{text-align:left;font-size:.8rem;margin-top:.2rem}
+.lbth{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.lbth button{width:58px;height:58px;border-radius:13px;overflow:hidden;border:1px solid var(--ln);opacity:.65;transition:opacity .25s,border-color .25s}
+.lbth button[aria-current=true]{opacity:1;border-color:var(--gold)}
+.lbth img{width:100%;height:100%;object-fit:cover}
+.lb.one .lbn{display:none}
+.lb.open>.lbm,.lb.out>.lbm{animation:none}
+.lb.open .lbd,.lb.open .zt,.lb.open .lbth{animation:lbin .45s .1s var(--ease) both}
+.lb.out .lbd,.lb.out .zt,.lb.out .lbth{animation:lbout .18s both}
+@media(min-width:900px){
+  .lbm{flex-direction:row;justify-content:center;align-items:center;gap:clamp(32px,5vw,72px);padding:30px 70px}
+  .lbd{flex:1 1 360px}
+}
+@media(max-width:520px){.lbm{padding:50px 0 96px}.lbd{max-width:none}}
+
+/* buscador */
+.sr{position:fixed;inset:0;z-index:90;overflow-y:auto;overscroll-behavior:contain;padding:calc(16px + var(--adm,0px) + env(safe-area-inset-top,0px)) clamp(14px,4vw,32px) 70px;background:radial-gradient(900px 480px at 50% -8%,rgba(6,84,59,.5),transparent 72%),rgba(5,8,7,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;visibility:hidden;translate:0 14px;transition:opacity .35s var(--ease),translate .45s var(--ease),visibility 0s .35s}
+.sr.open{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
+.sr-in{max-width:1100px;margin:0 auto}
+.sr-bar{display:flex;align-items:center;gap:.8rem;padding:.3rem .45rem .3rem 1.2rem;border-radius:999px;border:1px solid rgba(216,180,90,.5);background:rgba(255,255,255,.05);box-shadow:inset 0 0 28px -14px rgba(216,180,90,.8);transition:border-color .3s,box-shadow .3s}
+.sr-bar:focus-within{border-color:var(--gold-hi);box-shadow:inset 0 0 28px -14px rgba(216,180,90,.8),0 0 0 4px rgba(216,180,90,.2)}
+.sr-bar>svg{width:22px;height:22px;stroke:var(--gold-hi);fill:none;stroke-width:2;stroke-linecap:round;flex:none}
+.sr-bar input{flex:1;min-width:0;background:none;border:0;outline:0;box-shadow:none;color:var(--fg);font:500 1.15rem/1.2 var(--sans);padding:.85rem 0;-webkit-appearance:none;appearance:none}
+.sr-bar input::placeholder{color:var(--mu)}
+.sr-bar input::-webkit-search-cancel-button{display:none}
+.sr-bar button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;transition:background-color .3s,color .3s}
+.sr-bar button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.sr-bar button:hover{background:var(--gold);color:var(--ink)}
+.sr-q{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 .2rem}.sr-q:empty{display:none}
+.sr-q a.chip{text-decoration:none}
+.sr-n{color:var(--mu);margin:1rem 0 1.2rem;font-size:.95rem}
+.sr .gal[data-n]{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.sr .gal[data-n]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.sr .gal[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* quiénes somos */
+.abt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.6rem,4vw,4rem);align-items:center}
+.abt-t h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+.abt-t .lead{order:0;max-width:34em;font-size:clamp(1.02rem,1.5vw,1.15rem)}
+.abt-l{display:grid;gap:10px}
+.abt-l a{display:flex;flex-direction:column;gap:.3rem;padding:1.1rem 1.35rem;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--ln);transition:border-color .3s,background-color .3s,translate .4s var(--ease)}
+.abt-l a:hover{border-color:var(--gold);background:rgba(216,180,90,.08);translate:4px 0}
+.abt-l b{font:400 1.45rem/1.1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+.abt-l span{color:var(--mu)}
+@media(max-width:860px){.abt{grid-template-columns:minmax(0,1fr)}}
+.ft-row nav{gap:.4rem 1.4rem}
+@media(prefers-reduced-motion:reduce){.sr,.sr.open{transition:opacity .2s,visibility 0s}.ddm{transition:opacity .15s,visibility 0s}.ct img{transition:none}}
+/* encabezado en celulares angostos: todo cabe sin apretar el botón de WhatsApp */
+.nav>*{flex-shrink:0}.nav .brand{flex-shrink:1}
+@media(max-width:420px){.nav{gap:.35rem;padding-left:.85rem}.brand{font-size:1.05rem;letter-spacing:.02em}.srb,.nav .btn.s.wan{width:36px;height:36px}.burger{width:40px;height:40px}.burger span{left:11px;right:11px}.burger span:first-child{top:15px}.burger span:last-child{top:23px}.nav .btn.navadm{padding:.5rem .7rem}}
+@media(max-width:365px){.brand span{display:none}}
+.lb::before{position:fixed}
+.lbn{background:rgba(5,8,7,.72)}
+/* panel: etiquetas rápidas y más datos de cada pieza */
+.prw .flg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem}
+.fg{min-height:38px;padding:0 1rem;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.03);font-weight:700;font-size:.88rem;color:var(--mu);transition:background-color .25s,color .25s,border-color .25s}
+.fg:hover{border-color:rgba(216,180,90,.5);color:var(--fg)}
+.fg[aria-pressed=true]{background:rgba(216,180,90,.18);border-color:var(--gold);color:var(--gold-hi)}
+.fg[aria-pressed=true]::before{content:"✓ "}
+.prw .more{grid-column:1/-1;border-top:1px dashed var(--ln);padding-top:.5rem}
+.prw .more summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--gold-hi);padding:.4rem 0;list-style:none}
+.prw .more summary::-webkit-details-marker{display:none}
+.prw .more summary::before{content:"+";display:inline-block;width:1.2em;font-weight:700}
+.prw .more[open] summary::before{content:"–"}
+.prw .more>*:not(summary){margin-top:.6rem}
+.prw .mr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.prw .more .adm-p{margin:.2rem 0 0;font-size:.85rem}
+.xs{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.xt{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid rgba(216,180,90,.3);background:#000}
+.xt img{width:100%;height:100%;object-fit:cover;display:block}
+.xt button{position:absolute;right:3px;top:3px;width:24px;height:24px;border-radius:50%;background:rgba(5,8,7,.85);color:#fff;font:700 15px/24px var(--sans);display:grid;place-items:center;padding:0}
+.xt button:hover{background:#7a1f12}
+@media(max-width:620px){.prw .mr{grid-template-columns:1fr}}
+.dbox textarea{font:400 17px var(--sans);padding:12px;background:#000;color:var(--paper);border:1px solid rgba(216,180,90,.5);border-radius:12px;resize:vertical;min-height:5rem}
+.dbox .cks{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.dbox .ck{display:flex;flex-direction:row;align-items:center;gap:.5rem}
+.dbox .ck input{width:22px;height:22px;padding:0;accent-color:var(--gold)}
+.dbox{max-height:calc(100vh - 40px);overflow:auto}
+.dbox .dact{position:sticky;bottom:-28px;z-index:2;background:var(--black-2);margin:0 -28px -28px;padding:14px 28px 28px;border-top:1px solid var(--ln)}
+.dbox{grid-template-columns:minmax(0,1fr)}
+.dbox input,.dbox select,.dbox textarea{width:100%;min-width:0}
+.dbox .ck input{width:22px}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TEMA CLARO · estilo editorial de joyería (marfil, letra con serifa, mucho aire)
+   Cambia el aspecto público. El panel de administración conserva su tema oscuro.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{
+  color-scheme:light;
+  --bg:#faf9f7;--fg:#24211f;--mu:#6b625a;--cd:#ffffff;--ln:#e9e5e0;--sb:rgba(255,255,255,.97);
+  --gold:#b08d57;--gold-hi:#8a6a33;--gold-lo:#9c7a44;--em:#0b4a38;--em-d:#083a2c;--ink:#fffdf8;
+  --paper:#faf9f7;--black-2:#efeae2;--black-3:#e6e0d6;--emerald-3:#0b4a38;
+  --serif:Georgia,'Times New Roman',serif;
+  --disp:Georgia,'Times New Roman',serif;
+  --hh:72px;
+}
+/* el panel de administración, el editor de piezas y sus ventanas siguen oscuros */
+.adm,.adm-bar,.dlg,.adb,.ctl{
+  color-scheme:dark;
+  --bg:#050807;--fg:#f4efe3;--mu:#a6a99d;--cd:#0c1310;--ln:rgba(255,255,255,.11);--sb:rgba(8,12,10,.72);
+  --gold:#d8b45a;--gold-hi:#f1d68f;--gold-lo:#b48a2e;--em:#14c88a;--em-d:#06543b;--ink:#130e02;
+  --paper:#f4efe3;--black-2:#101614;--black-3:#1b221f;--emerald-3:#0d4b38;
+  --disp:Anton,'Arial Narrow',Impact,'Haettenschweiler',sans-serif;
+}
+.adm,.adm-bar,.dlg{color:var(--fg)}
+.adm :focus-visible,.adm-bar :focus-visible,.dlg :focus-visible,.adb :focus-visible,.ctl :focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;box-shadow:0 0 0 5px rgba(216,180,90,.2)}
+
+/* ───────── base ───────── */
+body::after{display:none}
+::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#d6cfc4}::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+:focus-visible{outline:2px solid var(--em);outline-offset:3px;box-shadow:none}
+::selection{background:#e6d7b9;color:#24211f}
+.wrap{max-width:1440px;padding-inline:clamp(16px,3.4vw,44px)}
+main>section.wrap,main>.wrap{padding-top:clamp(3.4rem,6vw,5rem)}
+.sec-h{margin-bottom:clamp(1.3rem,2.4vw,2rem)}
+.js .rv{filter:none;scale:1;translate:0 20px}.js .rv.in{translate:0 0}
+.js .ent{filter:none;scale:1}
+
+/* ───────── letra ───────── */
+main h2{font:400 clamp(2rem,3.4vw,3rem)/1.12 var(--serif);letter-spacing:-.035em;text-transform:none;margin:.7rem 0 .9rem}
+.sf{font-family:var(--acc);font-style:italic;font-weight:400;color:var(--gold-hi);text-shadow:none;text-transform:none;letter-spacing:0}
+.kick{font:600 .72rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi)}
+.kick::before,.kick::after{display:none}
+main .ctr{text-align:left}main .ctr .sub{margin-inline:0}
+.sub{color:var(--mu);max-width:38em}
+.pn-h h3{font:400 clamp(1.5rem,2.5vw,2.1rem)/1.15 var(--serif);letter-spacing:-.03em;text-transform:none}
+.pn-h p{color:var(--mu)}
+
+/* ───────── botones ───────── */
+:is(.nav,main,.mnav,.lb,.sr,.ft) .btn{border-radius:0;min-height:46px;padding:.75rem 1.45rem;font:700 .76rem/1.1 var(--sans);letter-spacing:.11em;text-transform:uppercase;background:var(--em);color:var(--ink);border:1px solid var(--em);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background-color .25s,color .25s,border-color .25s}
+:is(.nav,main,.mnav,.lb,.sr,.ft) .btn:not(.g)::after{display:none}
+:is(.nav,main,.mnav,.lb,.sr,.ft) .btn:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:#fff}
+:is(.nav,main,.mnav,.lb,.sr,.ft) .btn.g{background:transparent;color:var(--fg);border-color:#c9c1b5}
+:is(.nav,main,.mnav,.lb,.sr,.ft) .btn.g:hover{background:var(--fg);border-color:var(--fg);color:#fff}
+:is(.nav,main,.mnav,.lb,.sr,.ft) .btn.s{min-height:40px;padding:.55rem 1rem;font-size:.7rem}
+.btn:active,button:active{scale:.98}
+.row{gap:.8rem}
+
+/* ───────── encabezado blanco ───────── */
+.edge{display:none}
+.nav{top:var(--adm,0px);left:0;translate:none;width:100%;max-width:none;height:var(--hh);padding:0 clamp(16px,3.4vw,44px);gap:clamp(12px,1.8vw,26px);border-radius:0;background:var(--sb);-webkit-backdrop-filter:saturate(1.2) blur(10px);backdrop-filter:saturate(1.2) blur(10px);border:0;border-bottom:1px solid var(--ln);box-shadow:none}
+.js .nav.ent{translate:0 -24px;filter:none}
+.js.ld .nav.ent{translate:0 0}
+.brand{font:400 1.32rem/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--fg)}
+.brand span{color:var(--gold-hi);font-size:.6em;letter-spacing:.34em;margin-left:.55em;vertical-align:.2em}
+.nav nav{gap:clamp(1rem,1.9vw,2rem);font:500 .86rem/1 var(--sans);letter-spacing:.03em;color:var(--fg);text-transform:none}
+.nav nav a,.ddb{padding:.55rem 0;font-weight:500}
+.nav nav a:hover,.nav nav a.act,.ddb:hover,.ddb.act,.dd.open .ddb{color:var(--em)}
+.nav nav a.act::after,.ddb.act::after{height:1px;bottom:-3px;border-radius:0;background:var(--gold);box-shadow:none}
+.ddm{top:calc(100% + 22px);translate:-50% 6px;width:min(420px,90vw);padding:.4rem;border-radius:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--ln);border-top:0;box-shadow:0 24px 40px -28px rgba(36,33,31,.4)}
+.nav nav .ddm a{border-radius:0;color:var(--fg);padding:.5rem .6rem}
+.nav nav .ddm a:hover,.nav nav .ddm a:focus-visible{background:#f5f1ea}
+.ddm img{border-radius:0}
+.ddm span{font-weight:600}
+.srb{border:0;border-radius:0;width:42px;height:42px;color:var(--fg)}
+.srb:hover,.srb:focus-visible{background:#f1ece4;color:var(--em);border-color:transparent}
+.burger{border:0;border-radius:0}.burger span{background:var(--fg)}
+.nav .btn.navadm{background:transparent;color:var(--fg);border:1px solid var(--gold);box-shadow:none;animation:none}
+.nav .btn.navadm:hover,.nav .btn.navadm:focus-visible{background:var(--fg);border-color:var(--fg);color:#fff}
+.nav .btn.navadm.on{background:var(--fg);border-color:var(--fg);color:#fff}
+@media(max-width:480px){.brand{font-size:1.02rem;letter-spacing:.1em}}
+@media(max-width:440px){.brand span{display:none}}
+
+/* ───────── menú del celular ───────── */
+.mnav{background:#faf9f7;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:calc(var(--hh) + 14px + var(--adm,0px))}
+.mnav a:not(.btn){font:400 clamp(1.6rem,6.8vw,2.1rem)/1.2 var(--serif);letter-spacing:-.025em;text-transform:none;color:var(--fg);padding:.38rem 0;border-bottom:1px solid var(--ln)}
+.mnav a.act{color:var(--em)}
+.mnb .btn:not(.g){color:var(--ink)}
+.mnb .btn.g{color:var(--fg)}
+
+/* ───────── portada: foto grande, título en serifa ───────── */
+.cover{display:block;min-height:0;background:var(--bg);color:var(--fg);padding-top:calc(var(--hh) + var(--adm,0px))}
+.js .cover::before,.cover::after{display:none}
+.cv-bg{position:relative;inset:auto;aspect-ratio:16/10;overflow:hidden;background:#0b3b2e}
+.cv-bg::before{display:none}
+.cv-bg::after{content:"";position:absolute;inset:0;width:100%;height:100%;border-radius:0;animation:none;background:linear-gradient(0deg,rgba(6,26,20,.18),transparent 40%);right:auto;bottom:auto;left:0;top:0}
+.cv-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.cv-in{display:block;max-width:none;margin:0;min-height:0;padding:1.7rem clamp(16px,3.4vw,44px) 2.6rem}
+.hero{align-items:flex-start;gap:.9rem;max-width:620px}
+.wel{font:600 .72rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi);rotate:0deg}
+.hero h1{font:400 clamp(2.6rem,8.4vw,4.2rem)/1.04 var(--serif);letter-spacing:-.045em;text-transform:none;color:var(--fg);display:grid;justify-items:start;margin-bottom:.2rem}
+.hero h1>span{display:block;white-space:nowrap}
+.hero h1 .ln2 .sf{font-size:1em;line-height:1.04;rotate:0deg;margin:0;white-space:nowrap;color:var(--gold-hi);text-shadow:none;animation:none;display:block}
+.lead{order:0;color:var(--mu);font-size:clamp(.98rem,1.5vw,1.05rem);max-width:32em;line-height:1.65}
+.hero .row{margin-top:.5rem;justify-content:flex-start}
+@media(max-width:600px){.cv-bg{aspect-ratio:4/3}}
+@media(min-width:1101px){
+  .cover{display:flex;align-items:flex-end;min-height:clamp(600px,88svh,780px);padding-top:0;background:#0b3b2e;color:#fff}
+  .cv-bg{position:absolute;inset:0;aspect-ratio:auto}
+  .cv-bg::after{background:linear-gradient(90deg,rgba(6,26,20,.82),rgba(6,26,20,.52) 34%,rgba(6,26,20,.04) 66%),linear-gradient(0deg,rgba(6,26,20,.5),transparent 55%)}
+  .cv-in{position:relative;z-index:2;width:min(1440px,calc(100% - 88px));margin:0 auto;padding:calc(var(--hh) + 3.5rem) 0 4.4rem}
+  .hero{max-width:560px}
+  .hero h1{color:#fff;font-size:clamp(3.4rem,4.9vw,4.8rem);text-shadow:0 2px 20px rgba(0,0,0,.3)}
+  .hero h1 .ln2 .sf{color:#ebd8ac}
+  .wel{color:#ebd8ac}
+  .lead{color:rgba(255,255,255,.93)}
+  .cover .btn{background:#fff;color:var(--fg);border-color:#fff}
+  .cover .btn:hover{background:#f1ece4;border-color:#f1ece4;color:var(--fg)}
+  .cover .btn.g{background:rgba(6,26,20,.28);color:#fff;border-color:#fff}
+  .cover .btn.g:hover{background:#fff;color:var(--fg);border-color:#fff}
+}
+
+/* ───────── franja de datos (antes cinta dorada) ───────── */
+.tpw{margin-top:0;padding:0;overflow:visible;background:#fff;border-bottom:1px solid var(--ln)}
+.tape{rotate:0deg;margin:0;background:transparent;border:0;box-shadow:none;color:var(--fg);font:600 .7rem/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;white-space:normal;overflow:visible}
+.tape .tr{animation:none;width:auto;justify-content:center}
+.tape ul{flex-wrap:wrap;justify-content:center;padding:1.05rem 1rem;gap:.35rem 0}
+.tape ul[aria-hidden]{display:none}
+.tape li::after{width:4px;height:4px;margin:0 1.1rem;background:var(--gold);rotate:45deg}
+.tape li:last-child::after{display:none}
+
+/* ───────── tarjetas base ───────── */
+.cd{border-radius:0;background:var(--cd);border:1px solid var(--ln);box-shadow:none}
+.cd::before,.cd::after{display:none}
+.cd:hover{border-color:var(--gold)}
+
+/* ───────── categorías con foto ───────── */
+.ctg{counter-reset:ct;gap:16px}
+.ct{counter-increment:ct;display:flex;flex-direction:column;aspect-ratio:auto;border-color:#eae4dd;background:#fff;color:var(--fg);transition:border-color .25s,translate .3s var(--ease)}
+.ct img{position:static;inset:auto;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:none}
+.ct .ctn{position:static;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"n b" "n s";column-gap:.85rem;row-gap:.25rem;align-items:center;padding:.9rem .95rem 1rem;background:none}
+.ct .ctn::before{content:counter(ct,decimal-leading-zero);grid-area:n;align-self:start;padding-top:.28rem;font:600 .7rem/1 var(--sans);letter-spacing:.14em;color:var(--gold)}
+.ct b{grid-area:b;font:400 1.28rem/1.1 var(--serif);letter-spacing:-.03em;text-transform:none;color:var(--fg)}
+.ct small{grid-area:s;font:500 .76rem/1 var(--sans);letter-spacing:.04em;text-transform:none;color:var(--mu)}
+.ct>svg{top:.65rem;right:.65rem;width:34px;height:34px;padding:9px;border-radius:0;background:rgba(255,255,255,.94);border:0;color:var(--fg)}
+@media(hover:hover){.ct:hover{border-color:var(--gold);translate:0 -2px}.ct:hover>svg{background:var(--em);color:var(--ink);border-color:transparent}}
+@media(max-width:560px){.ct b{font-size:1.08rem}.ct .ctn{column-gap:.6rem;padding:.75rem .7rem .85rem}}
+
+/* ───────── selector de categorías (pestañas) y filtros ───────── */
+.seg{background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:0;margin:1.1rem 0 1.8rem;width:100%;gap:0}
+.seg button{border-radius:0;font:600 .76rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mu);padding:1rem 1.5rem}
+.seg button:hover{color:var(--fg)}
+.seg button.cur{color:var(--fg)}
+.pill{top:auto;bottom:0;height:2px;border-radius:0;background:var(--em);box-shadow:none}
+@media(max-width:520px){.seg{padding:0}.seg button{flex:1 1 auto;padding:.9rem .2rem;font-size:.64rem;letter-spacing:.08em}}
+.tb{background:none;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:0 0 1rem;margin-bottom:1.6rem}
+.chip{border-radius:0;min-height:38px;border:1px solid var(--ln);background:#fff;font:600 .7rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+.chip:hover{border-color:var(--fg)}
+.chip[aria-pressed=true]{background:var(--em);color:var(--ink);border-color:var(--em)}
+.chip[aria-pressed=true] small{color:rgba(255,253,248,.75)}
+.tbs select{background-color:#fff;border-radius:0;border-color:var(--ln);color:var(--fg)}
+.tbs select:hover{border-color:var(--fg)}
+.tbs select option{background:#fff;color:var(--fg)}
+
+/* ───────── cuadrícula de piezas ───────── */
+.gal,.wg{gap:2.2rem 1.25rem;justify-content:start}
+.card.cd{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.card.cd:hover{border-color:transparent}
+.ph{aspect-ratio:3/4!important;border:1px solid #efeae2;border-radius:0;background:var(--black-2)}
+.ph img{object-fit:cover;object-position:50% 40%}
+.ph.so img{filter:grayscale(.8);opacity:.5}
+.zoom{border-radius:0;background:rgba(255,255,255,.94);color:var(--fg)}
+.cb{padding:.85rem 0 0;gap:.6rem}
+.nm h3{font:500 .94rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--fg)}
+.pr{font:600 .88rem/1.2 var(--sans);letter-spacing:.02em;text-transform:none;color:var(--gold-hi)}
+.mat{color:var(--mu)}
+.ask{border-radius:0;border:1px solid var(--ln);color:var(--fg);background:#fff}
+.ask:hover{background:var(--em);border-color:var(--em);color:var(--ink)}
+.gr{border-radius:0;border:1px solid #e3d8c5;background:#f6f0e4;color:#6a5330}
+.tg b{border-radius:0;font:700 .62rem/1 var(--sans);letter-spacing:.14em;padding:.42rem .6rem}
+.t-nw{background:var(--em);color:var(--ink)}
+.t-ag{background:#fff;color:var(--fg);border:1px solid var(--ln)}
+.t-ft{background:rgba(255,255,255,.95);border:1px solid var(--gold);color:var(--gold-hi);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(max-width:760px){.gal,.gal[data-n="3"],.wg{gap:1.5rem .7rem}.nm h3{font-size:.84rem}.cb{padding-top:.7rem}}
+
+/* ───────── relojes ───────── */
+.dial-tile{background:radial-gradient(90% 70% at 50% 0%,rgba(255,255,255,.07),transparent 70%),#0b3b2e;border-color:#0b3b2e;color:#f4efe3}
+.dial{filter:none}
+.dig{color:#f4efe3}.dig small{color:#e2cb98}.dcap{color:#bfd1c8}
+
+/* ───────── reparaciones ───────── */
+.bento{gap:16px}
+.bento .cd{padding:1.7rem;background:#fff}
+.bento .cd .n{color:var(--gold);letter-spacing:.16em}
+.bento .cd h3{font:400 clamp(1.4rem,2.2vw,1.8rem)/1.15 var(--serif);letter-spacing:-.025em;text-transform:none;margin:.7rem 0 .5rem}
+.bento .cd p{color:var(--mu)}
+.hot{background:var(--em)!important;border-color:var(--em)!important}
+.bento .hot p{color:#fff;font:400 clamp(1.2rem,2.3vw,1.7rem)/1.3 var(--serif);letter-spacing:-.02em}
+.hot .btn{background:#fff!important;color:var(--fg)!important;border-color:#fff!important}
+.hot .btn:hover{background:#f1ece4!important}
+
+/* ───────── quiénes somos ───────── */
+.abt-t h2{font-size:clamp(2rem,3.6vw,3rem)}
+.abt-t .lead{color:var(--mu)}
+.abt-l a{border-radius:0;background:#fff;border:1px solid var(--ln)}
+.abt-l a:hover{border-color:var(--em);background:#fff}
+.abt-l b{font:400 1.25rem/1.2 var(--serif);letter-spacing:-.02em;text-transform:none}
+.abt-l span{color:var(--mu)}
+
+/* ───────── visítanos ───────── */
+.vis{border-radius:0;background:var(--em);border:0;box-shadow:none;color:#fff;text-align:left;padding:clamp(2.2rem,5vw,4rem) clamp(1.3rem,4vw,3.4rem)}
+.vis h2{font-size:clamp(2rem,3.8vw,3.1rem);max-width:15em;margin:.8rem 0 1rem;color:#fff}
+.vis p.sub{color:rgba(255,255,255,.86);margin-inline:0}
+.vis .kick{color:#e2cb98}
+.vis .row{justify-content:flex-start}
+.vis .btn{background:#fff;color:var(--fg);border-color:#fff}
+.vis .btn:hover{background:#f1ece4;border-color:#f1ece4;color:var(--fg)}
+.vis .btn.g{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.vis .btn.g:hover{background:#fff;color:var(--fg)}
+.vis-g{gap:16px;margin-top:16px}
+.box .bt{font:400 clamp(1.4rem,2.2vw,1.8rem)/1.15 var(--serif);letter-spacing:-.025em;text-transform:none;color:var(--fg)}
+.box .ba{color:var(--mu)}
+
+/* ───────── pie ───────── */
+.ft{margin-top:clamp(3rem,6vw,5rem);padding:clamp(2.6rem,5vw,4rem) clamp(16px,3.4vw,44px) 4.5rem;background:#f5f1ea;border-top:1px solid var(--ln);color:var(--mu)}
+.wm{font:400 clamp(1.7rem,3.2vw,2.4rem)/1 var(--serif);letter-spacing:-.03em;text-transform:none;color:var(--fg);-webkit-text-stroke:0;text-shadow:none;margin-bottom:1.3rem;white-space:normal}
+.ft-row a:hover{color:var(--em)}
+.ftl{text-decoration-color:rgba(36,33,31,.28)}.ftl:hover{color:var(--em);text-decoration-color:var(--em)}
+
+/* ───────── botón flotante de WhatsApp ───────── */
+.fab{color:var(--ink);background:var(--em);box-shadow:0 12px 26px -10px rgba(11,74,56,.75)}
+.fab span{background:#fff;color:var(--fg);border:1px solid var(--ln);border-radius:0}
+@keyframes fabp{0%{box-shadow:0 0 0 0 rgba(11,74,56,.45)}70%,100%{box-shadow:0 0 0 16px rgba(11,74,56,0)}}
+
+/* ───────── detalle de la pieza ───────── */
+.lb::before{background:#faf9f7;-webkit-backdrop-filter:none;backdrop-filter:none}
+.zw{border-radius:0;background:#efeae2;border:1px solid var(--ln)}
+.zt button{border-radius:0;background:#fff;border:1px solid var(--ln);color:var(--fg)}
+.zt button:hover{background:var(--em);border-color:var(--em);color:var(--ink)}
+.zh{color:var(--mu)}
+.lb h4{font:400 clamp(1.7rem,3vw,2.5rem)/1.1 var(--serif);letter-spacing:-.03em;text-transform:none;color:var(--fg)}
+.lbn,.lbx{background:#fff;border:1px solid var(--ln);color:var(--fg);border-radius:0}
+.lbn:hover,.lbx:hover{background:var(--em);border-color:var(--em);color:var(--ink)}
+.lbdsc{color:#3b3631}
+.lbth button{border-radius:0}
+.lbth button[aria-current=true]{border-color:var(--em)}
+.lbs dd{color:var(--fg)}
+
+/* ───────── buscador ───────── */
+.sr{background:#faf9f7;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sr-bar{border-radius:0;border:1px solid var(--ln);background:#fff;box-shadow:none}
+.sr-bar:focus-within{border-color:var(--em);box-shadow:none}
+.sr-bar>svg{stroke:var(--fg)}
+.sr-bar button{border-radius:0;border:0}
+.sr-bar button:hover{background:#f1ece4;color:var(--fg)}
+.emp .lnk{color:var(--gold-hi)}
+
+@media(prefers-reduced-motion:reduce){.js .nav.ent{translate:0 0}}
+@media(prefers-reduced-transparency:reduce){.nav{background:#fff}.mnav,.sr{background:var(--bg)}.lb::before{background:var(--bg)}}
+@media(prefers-contrast:more){.lead{color:inherit}.cd,.nav{border-width:1px}}
+/* pocas piezas: las tarjetas conservan el mismo ancho que en una cuadrícula completa */
+.gal[data-n="1"],.gal[data-n="2"],.gal[data-n="3"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.gal[data-n="1"],.gal[data-n="2"],.gal[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.gal[data-n="1"],.gal[data-n="2"],.gal[data-n="3"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* contacto: una sola caja con los datos */
+.vis-g{grid-template-columns:minmax(0,1fr)}
+.box{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 3rem;padding:1.8rem clamp(1.3rem,4vw,3.4rem)}
+.box .bt{margin:0}
+/* tarjeta: nombre y datos arriba, botón de consulta abajo */
+.cb{flex-direction:column;align-items:stretch;gap:.75rem}
+.ask{width:100%;justify-content:center;min-height:38px;font-size:.68rem;gap:.5rem;padding:0 .8rem}
+@media(max-width:860px){.ask{font-size:.64rem;gap:.4rem;width:100%;padding:0 .5rem}.ask svg{width:12px;height:12px}}
+/* franja de datos: las palabras bajan de renglón en pantallas angostas */
+.tape .tr{display:block}
+.tape ul{flex:0 1 auto;max-width:100%}
+
+/* menú móvil: el botón de acceso al panel con el mismo tamaño que los demás botones */
+.mnav .btn.mnadm{font-size:.76rem;margin-top:10px;color:var(--em);border-color:var(--gold);background:transparent}
+.mnav .btn.mnadm:hover{background:var(--gold-hi);border-color:var(--gold-hi);color:#fff}
+
+/* pantallas muy angostas (320–360 px): el botón del panel queda solo con el icono para que el menú no se salga */
+@media(max-width:374px){
+  .nav{padding:0 12px;gap:6px}
+  .nav .navadm{padding:0;width:36px;min-width:36px;min-height:36px;height:36px;justify-content:center}
+  .nav .navadm .l1,.nav .navadm .l2{display:none}
+  .nav .navadm svg{margin:0}
+  .brand{font-size:.98rem;letter-spacing:.14em}
+}
+
+/* selector "Ordenar": se encoge para caber en pantallas de 320 px */
+@media(max-width:620px){.tbs{min-width:0}.tbs select{flex:1 1 0;min-width:0;width:100%}}
+
+/* tablet y portátil pequeño con diseño apilado: la foto no pasa de ~46 % de la altura de la pantalla, así el título se ve sin bajar */
+@media(min-width:601px) and (max-width:1100px){.cv-bg{aspect-ratio:auto;height:min(62.5vw,46vh);min-height:260px}}
 </style></head><body>
 <a class="skip" href="#coleccion">Ir a la colección</a>
 <div class="edge" aria-hidden="true"></div>
 <header class="nav ent" id="hd" style="--i:0"><a class="brand" href="#inicio" aria-label="Lira’s Jewelry, inicio">LIRA’S <span>JEWELRY</span></a>
-<nav aria-label="Principal"><a href="#coleccion">Colección</a><a href="#relojes">Relojes</a><a href="#reparacion">Reparaciones</a><a href="#visitanos">Visítanos</a></nav>
+<nav aria-label="Principal"><a href="#inicio" data-nv="inicio">Inicio</a><div class="dd" id="dd"><button type="button" class="ddb" id="ddb" data-nv="joyas" aria-expanded="false" aria-haspopup="true" aria-controls="ddm">Joyas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="ddm" id="ddm" role="group" aria-label="Categorías de joyas"><a href="#cadenas">Cadenas</a><a href="#zarcillos">Zarcillos</a><a href="#anillos">Anillos</a><a href="#pulseras">Pulseras</a></div></div><a href="#relojes" data-nv="relojes">Relojes</a><a href="#billeteras" data-nv="billeteras">Billeteras</a><a href="#reparacion" data-nv="reparacion">Reparaciones</a><a href="#visitanos" data-nv="visitanos">Contacto</a></nav>
+<button type="button" class="srb" id="srb" aria-label="Buscar piezas" title="Buscar piezas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
 <a class="btn s mag wan" data-wa="Hola Lira’s Joyería, quiero información." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg><span>WhatsApp</span></a>
 <button type="button" class="btn g s navadm" id="navAdm" aria-label="Panel de administración" title="Panel de administración"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.7"/><path d="M5 20c.8-3.7 3.6-5.5 7-5.5s6.2 1.8 7 5.5"/></svg><span class="l1">Acceso al panel</span><span class="l2">Panel</span></button>
 <button class="burger" id="bg" aria-label="Abrir menú" aria-expanded="false" aria-controls="mn"><span></span><span></span></button></header>
 <div class="mnav" id="mn" aria-hidden="true"></div>
 
 <main>
-<section class="cover" id="inicio" aria-label="Lira’s Jewelry">
-<div class="cv-bg" aria-hidden="true"></div>
+<section class="cover" id="inicio" data-nv="inicio" aria-label="Lira’s Jewelry">
+<div class="cv-bg"><img src="img/hero.jpg" alt="Sobres de terciopelo verde con el logo de Lira’s Jewelry estampado en dorado" width="1080" height="638" decoding="async" fetchpriority="high"></div>
 <div class="cv-in">
 <div class="hero" id="hero">
-<p class="wel sf ent" style="--i:1" data-t="105">Lira’s Jewelry · Caracas</p>
+<p class="wel ent" style="--i:1" data-t="105">Lira’s Jewelry · Caracas</p>
 <h1 class="ent" style="--i:2"><span data-t="0">Oro de 18k,</span><span class="ln2"><span data-t="1">hecho para</span><span class="sf" data-t="2">quedarse.</span></span></h1>
 <p class="lead ent" style="--i:3" data-t="3">Cadenas, zarcillos, anillos y pulseras en oro 18k. También vendemos relojes y reparamos tus prendas. Nuestra oficina está en El Rosal, Caracas, y también atendemos en La Guaira, Venezuela.</p>
 <div class="row ent" style="--i:4"><a class="btn mag" href="#coleccion">Ver la colección</a><a class="btn g mag" data-wa="Hola Lira’s Joyería, quiero hacer un pedido." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg>Escribir por WhatsApp</a></div>
-</div>
-<div class="show ent" style="--i:3" id="show" role="group" aria-roledescription="presentación" aria-label="Presentación de piezas">
-<div class="frame" id="frame">
-<figure class="sl on" aria-label="Foto 1 de 6"><img data-cv="logo:0" src="img/logo.jpg" alt="Logo Lira’s Jewelry en dorado sobre terciopelo verde" width="720" height="1280" decoding="async" fetchpriority="high"><figcaption><span class="no">01 / 06</span><b>Bienvenidos</b><span class="cph">Oro 18k · El Rosal, Caracas</span></figcaption></figure>
-<figure class="sl" aria-label="Foto 2 de 6"><img data-cv="cadenas:0" src="img/cadenas-01.jpg" alt="Cadenas de oro 18k de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">02 / 06</span><b data-t="110">Cadenas</b><span class="cph" data-t="111">Cada pieza tiene su largo y su peso.</span><a href="#cadenas">Ver cadenas<i aria-hidden="true">→</i></a></figcaption></figure>
-<figure class="sl" aria-label="Foto 3 de 6"><img data-cv="zarcillos:0" src="img/zarcillos-01.jpg" alt="Zarcillos de oro 18k de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">03 / 06</span><b data-t="120">Zarcillos</b><span class="cph" data-t="121">Zarcillos y argollas en oro 18k.</span><a href="#zarcillos">Ver zarcillos<i aria-hidden="true">→</i></a></figcaption></figure>
-<figure class="sl" aria-label="Foto 4 de 6"><img data-cv="anillos:0" src="img/anillos-01.jpg" alt="Anillos de oro 18k de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">04 / 06</span><b data-t="112">Anillos</b><span class="cph" data-t="113">Desde un aro fino hasta sellos con diseño.</span><a href="#anillos">Ver anillos<i aria-hidden="true">→</i></a></figcaption></figure>
-<figure class="sl" aria-label="Foto 5 de 6"><img data-cv="pulseras:0" src="img/pulseras-01.jpg" alt="Pulseras de oro 18k de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">05 / 06</span><b data-t="122">Pulseras</b><span class="cph" data-t="123">Pulseras en oro 18k para toda ocasión.</span><a href="#pulseras">Ver pulseras<i aria-hidden="true">→</i></a></figcaption></figure>
-<figure class="sl" aria-label="Foto 6 de 6"><img data-cv="relojes:0" src="img/relojes-01.jpg" alt="Relojes de Lira’s Jewelry" width="720" height="1280" decoding="async" loading="lazy"><figcaption><span class="no">06 / 06</span><b data-t="114">Relojes</b><span class="cph" data-t="115">Para cada muñeca. Y si tu pieza se dañó, también la reparamos.</span><a href="#relojes">Ver relojes<i aria-hidden="true">→</i></a></figcaption></figure>
-<div class="bars" id="bars"><button type="button" aria-label="Ver la foto 1 de 6"><i></i></button><button type="button" aria-label="Ver la foto 2 de 6"><i></i></button><button type="button" aria-label="Ver la foto 3 de 6"><i></i></button><button type="button" aria-label="Ver la foto 4 de 6"><i></i></button><button type="button" aria-label="Ver la foto 5 de 6"><i></i></button><button type="button" aria-label="Ver la foto 6 de 6"><i></i></button></div>
-<div class="shn"><button type="button" class="pv" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="nx" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-</div>
 </div>
 </div>
 </section>
@@ -507,9 +962,24 @@ body.editing [contenteditable=true]{outline:2px dashed var(--gold);outline-offse
 <ul aria-hidden="true"><li data-c="100">Oro de 18k</li><li data-c="101">Relojes</li><li data-c="102">Reparaciones</li><li data-c="103">El Rosal, Caracas</li><li data-c="104">La Guaira</li></ul>
 </div></div></div>
 
-<section class="wrap" id="coleccion">
+<section class="wrap" id="categorias" data-nv="inicio">
+<div class="sec-h ctr"><p class="kick rv" data-t="130">Categorías</p><h2 class="rv"><span data-t="131">Mira por</span> <span class="sf" data-t="132">categoría.</span></h2></div>
+<div class="ctg" id="ctg"><a class="ct cd" href="#cadenas" data-k="cadenas"><img loading="lazy" decoding="async" src="img/t/cadenas-01.jpg" alt=""><span class="ctn"><b>Cadenas</b><small>14 piezas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="ct cd" href="#zarcillos" data-k="zarcillos"><img loading="lazy" decoding="async" src="img/t/zarcillos-01.jpg" alt=""><span class="ctn"><b>Zarcillos</b><small>8 piezas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="ct cd" href="#anillos" data-k="anillos"><img loading="lazy" decoding="async" src="img/t/anillos-01.jpg" alt=""><span class="ctn"><b>Anillos</b><small>3 piezas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="ct cd" href="#pulseras" data-k="pulseras"><img loading="lazy" decoding="async" src="img/t/pulseras-01.jpg" alt=""><span class="ctn"><b>Pulseras</b><small>6 piezas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="ct cd" href="#relojes" data-k="relojes"><img loading="lazy" decoding="async" src="img/t/relojes-01.jpg" alt=""><span class="ctn"><b>Relojes</b><small>7 piezas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="ct cd" href="#billeteras" data-k="billeteras"><img loading="lazy" decoding="async" src="img/t/billeteras-01.jpg" alt=""><span class="ctn"><b>Billeteras</b><small>1 pieza</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+</section>
+
+<section class="wrap" id="destacados" data-nv="inicio" hidden>
+<div class="sec-h"><p class="kick rv" data-t="133">Selección</p><h2 class="rv" data-t="134">Piezas destacadas</h2><p class="sub rv" data-t="135">Las piezas que queremos que veas primero.</p></div>
+<div class="gal" id="l-destacados" data-n="0"></div>
+</section>
+
+<section class="wrap" id="novedades" data-nv="inicio" hidden>
+<div class="sec-h"><p class="kick rv" data-t="136">Recién llegado</p><h2 class="rv" data-t="137">Novedades</h2><p class="sub rv" data-t="138">Lo último que subimos a la tienda.</p></div>
+<div class="gal" id="l-novedades" data-n="0"></div>
+</section>
+
+<section class="wrap" id="coleccion" data-nv="joyas">
 <div class="sec-h ctr"><p class="kick rv" data-t="106">Colección</p><h2 class="rv"><span data-t="107">Elige una</span> <span class="sf" data-t="108">categoría.</span></h2><p class="sub rv" data-t="109">Toca una foto para verla grande.</p></div>
-<div class="seg rv" id="seg" role="tablist" aria-label="Categorías de la colección"><i class="pill" id="pill" aria-hidden="true"></i><button role="tab" id="t-cadenas" aria-controls="p-cadenas" data-k="cadenas">Cadenas</button><button role="tab" id="t-zarcillos" aria-controls="p-zarcillos" data-k="zarcillos">Zarcillos</button><button role="tab" id="t-anillos" aria-controls="p-anillos" data-k="anillos">Anillos</button><button role="tab" id="t-pulseras" aria-controls="p-pulseras" data-k="pulseras">Pulseras</button><button role="tab" id="t-billeteras" aria-controls="p-billeteras" data-k="billeteras">Billeteras</button></div>
+<div class="seg rv" id="seg" role="tablist" aria-label="Categorías de la colección"><i class="pill" id="pill" aria-hidden="true"></i><button role="tab" id="t-cadenas" aria-controls="p-cadenas" data-k="cadenas">Cadenas</button><button role="tab" id="t-zarcillos" aria-controls="p-zarcillos" data-k="zarcillos">Zarcillos</button><button role="tab" id="t-anillos" aria-controls="p-anillos" data-k="anillos">Anillos</button><button role="tab" id="t-pulseras" aria-controls="p-pulseras" data-k="pulseras">Pulseras</button></div>
 
 <div class="pn on" id="p-cadenas" role="tabpanel" aria-labelledby="t-cadenas">
 <div class="pn-h"><div><h3 data-t="4">Cadenas y dijes</h3><p data-t="5">Cada pieza tiene su largo y su peso. Toca una foto para verla grande.</p></div></div>
@@ -535,14 +1005,10 @@ body.editing [contenteditable=true]{outline:2px dashed var(--gold);outline-offse
 <div class="addrow" data-addrow="pulseras"></div>
 </div>
 
-<div class="pn" id="p-billeteras" role="tabpanel" aria-labelledby="t-billeteras">
-<div class="pn-h"><div><h3 data-t="12">Billeteras de cuero</h3><p data-t="13">Billeteras en colores vivos para completar tu look. Escríbenos para saber qué colores y modelos tenemos.</p></div><a class="btn s mag" data-wa="Hola Lira’s Joyería, quiero información sobre las billeteras." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20billeteras." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg>Preguntar por billeteras</a></div>
-<div class="gal" id="l-billeteras" data-n="1"><article class="card cd"><button class="ph" data-i="31" style="aspect-ratio:1080/1920" aria-label="Ver Billeteras de cuero en grande"><img loading="lazy" decoding="async" src="img/t/billeteras-01.jpg" alt="Billeteras de cuero"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="cb"><div class="nm"><h3>Billeteras de cuero</h3></div><a class="ask" target="_blank" rel="noopener" aria-label="Preguntar por Billeteras de cuero" href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20me%20interesa%3A%20Billeteras%20de%20cuero">Consultar<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article></div>
-<div class="addrow" data-addrow="billeteras"></div>
-</div>
+
 </section>
 
-<section class="wrap" id="relojes">
+<section class="wrap" id="relojes" data-nv="relojes">
 <div class="sec-h"><p class="kick rv" data-t="116">Ciloa e Invicta</p><h2 class="rv" data-t="14">Relojes para cada muñeca</h2><p class="sub rv" data-t="15">Estos son algunos de los relojes que tenemos. Escríbenos y te decimos cuáles están disponibles y cuánto cuestan.</p><div class="row l rv"><a class="btn mag" data-wa="Hola Lira’s Joyería, quiero ver los relojes disponibles." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20ver%20los%20relojes%20disponibles." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg>Pedir fotos de relojes</a></div></div>
 <div class="wg">
 <div class="cd dial-tile rv" aria-label="Reloj con la hora actual de Caracas">
@@ -564,18 +1030,31 @@ body.editing [contenteditable=true]{outline:2px dashed var(--gold);outline-offse
 <div class="addrow" data-addrow="relojes"></div>
 </section>
 
-<section class="wrap" id="reparacion">
+<section class="wrap" id="billeteras" data-nv="billeteras">
+<div class="sec-h"><p class="kick rv" data-t="139">Cuero</p><h2 class="rv" data-t="12">Billeteras de cuero</h2><p class="sub rv" data-t="13">Billeteras en colores vivos para completar tu look. Escríbenos para saber qué colores y modelos tenemos.</p><div class="row l rv"><a class="btn mag" data-wa="Hola Lira’s Joyería, quiero información sobre las billeteras." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20billeteras." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg>Preguntar por billeteras</a></div></div>
+<div class="gal" id="l-billeteras" data-n="1"><article class="card cd"><button class="ph" data-i="31" style="aspect-ratio:1080/1920" aria-label="Ver Billeteras de cuero en grande"><img loading="lazy" decoding="async" src="img/t/billeteras-01.jpg" alt="Billeteras de cuero"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button><div class="cb"><div class="nm"><h3>Billeteras de cuero</h3></div><a class="ask" target="_blank" rel="noopener" aria-label="Preguntar por Billeteras de cuero" href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20me%20interesa%3A%20Billeteras%20de%20cuero">Consultar<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></article></div>
+<div class="addrow" data-addrow="billeteras"></div>
+</section>
+
+<section class="wrap" id="reparacion" data-nv="reparacion">
 <div class="sec-h ctr"><p class="kick rv" data-t="117">Servicio</p><h2 class="rv" data-t="16">Reparación de prendas</h2></div>
 <div class="bento">
-<div class="cd w3 rv"><span class="n">01 //</span><h3 data-t="18">Soldaduras</h3><p data-t="19">Cadenas, pulseras y aros que se rompieron.</p></div>
-<div class="cd w3 rv"><span class="n">02 //</span><h3 data-t="20">Cierres y broches</h3><p data-t="21">Cambio y ajuste para que no se suelten.</p></div>
-<div class="cd w3 rv"><span class="n">03 //</span><h3 data-t="22">Ajuste de medida</h3><p data-t="23">Anillos y pulseras a tu talla.</p></div>
-<div class="cd w3 rv"><span class="n">04 //</span><h3 data-t="24">Pulido y limpieza</h3><p data-t="25">Devolvemos el brillo a tus piezas.</p></div>
+<div class="cd w3 rv"><span class="n">01</span><h3 data-t="18">Soldaduras</h3><p data-t="19">Cadenas, pulseras y aros que se rompieron.</p></div>
+<div class="cd w3 rv"><span class="n">02</span><h3 data-t="20">Cierres y broches</h3><p data-t="21">Cambio y ajuste para que no se suelten.</p></div>
+<div class="cd w3 rv"><span class="n">03</span><h3 data-t="22">Ajuste de medida</h3><p data-t="23">Anillos y pulseras a tu talla.</p></div>
+<div class="cd w3 rv"><span class="n">04</span><h3 data-t="24">Pulido y limpieza</h3><p data-t="25">Devolvemos el brillo a tus piezas.</p></div>
 <div class="cd w6 hot rv"><p data-t="17">Mándanos una foto de la pieza y te decimos qué se puede hacer.</p><a class="btn mag" data-wa="Hola Lira’s Joyería, quiero consultar una reparación." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20consultar%20una%20reparaci%C3%B3n." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg>Consultar reparación</a></div>
 </div>
 </section>
 
-<section class="wrap" id="visitanos">
+<section class="wrap" id="nosotros" data-nv="visitanos">
+<div class="abt">
+<div class="abt-t"><p class="kick rv" data-t="140">Quiénes somos</p><h2 class="rv" data-t="141">Lira’s Joyería</h2><p class="lead rv" data-t="142">Vendemos cadenas, zarcillos, anillos y pulseras en oro 18k, además de relojes y billeteras de cuero. También reparamos tus prendas. Nuestra oficina está en El Rosal, Caracas, y también atendemos en La Guaira.</p></div>
+<ul class="abt-l rv" aria-label="Lo que ofrecemos"><li><a href="#cadenas"><b data-t="143">Joyas en oro 18k</b><span data-t="144">Cadenas, zarcillos, anillos y pulseras.</span></a></li><li><a href="#relojes"><b data-t="145">Relojes</b><span data-t="146">Ciloa e Invicta.</span></a></li><li><a href="#billeteras"><b data-t="147">Billeteras de cuero</b><span data-t="148">En colores vivos.</span></a></li><li><a href="#reparacion"><b data-t="149">Reparación de prendas</b><span data-t="150">Soldaduras, cierres, medidas y pulido.</span></a></li></ul>
+</div>
+</section>
+
+<section class="wrap" id="visitanos" data-nv="visitanos">
 <div class="vis rv">
 <p class="kick" data-t="118">El Rosal, Caracas</p>
 <h2 data-t="26">Visítanos en Caracas y La Guaira</h2>
@@ -584,27 +1063,47 @@ body.editing [contenteditable=true]{outline:2px dashed var(--gold);outline-offse
 </div>
 <div class="vis-g">
 <div class="cd box rv"><p class="bt" data-t="28">Lira’s Joyería</p><p class="ba" data-t="29">Oficina: El Rosal, Caracas, Venezuela<br>También atendemos en La Guaira<br>Instagram: @liras_joyeria</p></div>
-<figure class="cd pic rv" id="pic"><img src="img/hero.jpg" alt="Sobres de terciopelo verde con el logo de Lira’s Jewelry estampado en dorado" width="1080" height="638" loading="lazy" decoding="async"></figure>
 </div>
 </section>
 </main>
 
 <footer class="ft">
 <span class="wm" id="fwm" aria-hidden="true">Lira’s Jewelry</span>
-<div class="ft-row"><p>© <span id="yr">2026</span> Lira’s Joyería · El Rosal, Caracas · La Guaira, Venezuela</p><nav aria-label="Enlaces"><a data-ig href="https://www.instagram.com/liras_joyeria/" target="_blank" rel="noopener noreferrer">Instagram</a><a data-wa="Hola Lira’s Joyería, quiero información." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener">WhatsApp</a><a href="#inicio">Volver arriba</a><button type="button" class="ftl" id="staff">Acceso del equipo</button></nav></div>
+<div class="ft-row"><p>© <span id="yr">2026</span> Lira’s Joyería · El Rosal, Caracas · La Guaira, Venezuela</p><nav aria-label="Enlaces"><a href="#cadenas">Cadenas</a><a href="#zarcillos">Zarcillos</a><a href="#anillos">Anillos</a><a href="#pulseras">Pulseras</a><a href="#relojes">Relojes</a><a href="#billeteras">Billeteras</a><a href="#reparacion">Reparaciones</a><a data-ig href="https://www.instagram.com/liras_joyeria/" target="_blank" rel="noopener noreferrer">Instagram</a><a data-wa="Hola Lira’s Joyería, quiero información." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener">WhatsApp</a><a href="#inicio">Volver arriba</a><button type="button" class="ftl" id="staff">Acceso del equipo</button></nav></div>
 </footer>
 
 <a class="fab" id="fl" data-wa="Hola Lira’s Joyería, quiero información." href="https://wa.me/56933931621?text=Hola%20Lira%E2%80%99s%20Joyer%C3%ADa%2C%20quiero%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><span aria-hidden="true">Escríbenos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg></a>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto de la pieza">
+<div class="sr" id="sr" role="dialog" aria-modal="true" aria-label="Buscar piezas" aria-hidden="true" inert>
+<div class="sr-in">
+<div class="sr-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="sri" type="search" placeholder="Busca una pieza: cadena, argolla, reloj…" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="Buscar piezas"><button type="button" id="srx" aria-label="Cerrar búsqueda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<div class="sr-q" id="srq"></div>
+<p class="sr-n" id="srn" aria-live="polite"></p>
+<div class="gal sr-g" id="sg" data-n="0"></div>
+</div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Detalle de la pieza">
 <button class="lbx" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-<button class="lbn p" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+<button class="lbn p" aria-label="Pieza anterior"><svg viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+<div class="lbm">
+<div class="lbv">
 <div class="zw" id="zw"><img id="lbi" alt="" draggable="false"></div>
+<div class="lbth" id="lbth" hidden></div>
 <div class="zt"><button id="zo" aria-label="Alejar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/></svg></button><button id="zr" aria-label="Tamaño original">100%</button><button id="zi" aria-label="Acercar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg></button></div>
-<p class="zh">Toca la foto o usa la lupa para acercar. Arrastra para moverte.</p>
+</div>
+<div class="lbd">
+<p class="lbk" id="lbk"></p>
+<div class="lbtg" id="lbtg"></div>
 <h4 id="lbt"></h4>
-<a class="btn" id="lbw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg>Consultar esta pieza</a>
-<button class="lbn n" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+<p class="lbp" id="lbp"></p>
+<p class="lbdsc" id="lbdsc"></p>
+<dl class="lbs" id="lbs"></dl>
+<a class="btn" id="lbw" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.2.5.2.6.3.1.2.1.8-.2 1.6Z"/></svg><span id="lbwt">Consultar esta pieza</span></a>
+<p class="zh">Toca la foto o usa la lupa para acercar. Arrastra para moverte.</p>
+</div>
+</div>
+<button class="lbn n" aria-label="Pieza siguiente"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
 </div>
 
 <div class="adm" id="adm" role="dialog" aria-modal="true" aria-label="Panel de administración" aria-hidden="true" inert>
@@ -620,20 +1119,44 @@ body.editing [contenteditable=true]{outline:2px dashed var(--gold);outline-offse
 <script type="application/json" id="dims">{"img/anillos-01.jpg":[720,1280],"img/anillos-02.jpg":[720,1280],"img/anillos-03.jpg":[716,1280],"img/billeteras-01.jpg":[1080,1920],"img/cadenas-01.jpg":[720,1280],"img/cadenas-02.jpg":[720,1280],"img/cadenas-03.jpg":[716,1280],"img/cadenas-04.jpg":[720,1280],"img/cadenas-05.jpg":[720,1280],"img/cadenas-06.jpg":[720,1280],"img/cadenas-07.jpg":[716,1280],"img/cadenas-08.jpg":[720,1280],"img/cadenas-09.jpg":[720,1280],"img/cadenas-10.jpg":[720,1280],"img/cadenas-11.jpg":[720,1280],"img/cadenas-12.jpg":[720,1280],"img/cadenas-13.jpg":[716,1280],"img/cadenas-14.jpg":[720,1280],"img/hero.jpg":[1080,638],"img/logo.jpg":[720,1280],"img/pulseras-01.jpg":[1080,1416],"img/pulseras-02.jpg":[1080,1434],"img/pulseras-03.jpg":[720,1280],"img/pulseras-04.jpg":[768,1029],"img/pulseras-05.jpg":[720,1280],"img/pulseras-06.jpg":[716,1280],"img/relojes-01.jpg":[1080,1920],"img/relojes-02.jpg":[1080,1920],"img/relojes-03.jpg":[1080,1920],"img/relojes-04.jpg":[1080,1920],"img/relojes-05.jpg":[1080,1920],"img/relojes-06.jpg":[1080,1920],"img/relojes-07.jpg":[1080,1920],"img/zarcillos-01.jpg":[720,1280],"img/zarcillos-02.jpg":[720,1280],"img/zarcillos-03.jpg":[1080,1436],"img/zarcillos-04.jpg":[1080,1422],"img/zarcillos-05.jpg":[720,1280],"img/zarcillos-06.jpg":[720,1280],"img/zarcillos-07.jpg":[720,1280],"img/zarcillos-08.jpg":[720,1280]}</script>
 <script type="module">function normG(v){v=String(v==null?'':v).trim().replace(',','.');return /^\d{1,4}(\.\d{1,2})?$/.test(v)&&+v>0?String(+v):''}
 function fmtG(v){v=normG(v);return v?v.replace('.',',')+' g':''}
+// precio escrito a mano ("$120", "1.200 $", "45,50") → número, para ordenar. Sin cifra → NaN
+function priceNum(s){const m=String(s==null?'':s).match(/\d[\d.,]*/);if(!m)return NaN;let t=m[0].replace(/[.,]+$/,'');const i=Math.max(t.lastIndexOf(','),t.lastIndexOf('.'));
+  t=i>=0&&t.length-i-1<=2?t.slice(0,i).replace(/[.,]/g,'')+'.'+t.slice(i+1):t.replace(/[.,]/g,'');return parseFloat(t)}
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+function tagsHTML(p){
+  const o=[];
+  if(p.ag)o.push('<b class="t-ag">Agotado</b>');
+  else{if(p.nw)o.push('<b class="t-nw">Nuevo</b>');if(p.ft)o.push('<b class="t-ft">'+STAR+'Destacado</b>')}
+  return o.length?'<span class="tg">'+o.join('')+'</span>':'';
+}
+function waMsg(p){
+  const nom=(p.n||'').trim()||'Pieza',det=[fmtG(p.g),p.p,(p.m||'').trim()].filter(Boolean).join(' · ');
+  return p.ag?'Hola Lira’s Joyería, vi '+nom+' y quiero saber si volverá a estar disponible.':'Hola Lira’s Joyería, me interesa: '+nom+(det?' ('+det+')':'');
+}
 function cardHTML(p,id,x){
-  const nom=(p.n||'').trim()||'Pieza',d=x.dim[p.s],ar=d?d[0]+'/'+d[1]:'9/16',n=x.esc(nom),gr=fmtG(p.g),det=[gr,p.p].filter(Boolean).join(' · '),msg='Hola Lira’s Joyería, me interesa: '+nom+(det?' ('+det+')':'');
-  return '<button class="ph" data-i="'+id+'" style="aspect-ratio:'+ar+'" aria-label="Ver '+n+' en grande"><img loading="lazy" decoding="async" src="'+x.thumb(p.s)+'" alt="'+n+'"><span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>'
-  +'<div class="cb"><div class="nm"><h3>'+n+'</h3>'+(gr||p.p?'<div class="mt">'+(gr?'<span class="gr">'+gr+'</span>':'')+(p.p?'<span class="pr">'+x.esc(p.p)+'</span>':'')+'</div>':'')+'</div><a class="ask" target="_blank" rel="noopener" aria-label="Preguntar por '+n+'" href="'+x.link(msg)+'">Consultar<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>'
-  +(x.can?'<div class="ctl" data-k="'+x.k+'" data-j="'+x.j+'"><button data-a="e">Editar</button><button data-a="l" aria-label="Mover antes">←</button><button data-a="r" aria-label="Mover después">→</button></div>':'');
+  const nom=(p.n||'').trim()||'Pieza',d=x.dim[p.s],ar=d?d[0]+'/'+d[1]:'9/16',n=x.esc(nom),gr=fmtG(p.g),mat=(p.m||'').trim();
+  return '<button class="ph'+(p.ag?' so':'')+'" data-i="'+id+'" style="aspect-ratio:'+ar+'" aria-label="Ver '+n+' en grande"><img loading="lazy" decoding="async" src="'+x.thumb(p.s)+'" alt="'+n+'">'+tagsHTML(p)+'<span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>'
+  +'<div class="cb"><div class="nm"><h3>'+n+'</h3>'+(mat?'<p class="mat">'+x.esc(mat)+'</p>':'')+(gr||p.p?'<div class="mt">'+(gr?'<span class="gr">'+gr+'</span>':'')+(p.p?'<span class="pr">'+x.esc(p.p)+'</span>':'')+'</div>':'')+'</div><a class="ask" target="_blank" rel="noopener" aria-label="Preguntar por '+n+'" href="'+x.link(waMsg(p))+'">Consultar<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>'
+  +(x.can?'<div class="ctl" data-k="'+x.k+'" data-j="'+x.j+'"><button data-a="e">Editar</button>'+(x.mv===false?'':'<button data-a="l" aria-label="Mover antes">←</button><button data-a="r" aria-label="Mover después">→</button>')+'</div>':'');
+}
+// recuadro de categoría con foto (inicio y menú)
+function tileHTML(k,lab,p,n,x){
+  const src=p?x.thumb(p.s):'img/logo.jpg';
+  return '<a class="ct cd" href="#'+k+'" data-k="'+k+'"><img loading="lazy" decoding="async" src="'+src+'" alt=""><span class="ctn"><b>'+lab+'</b><small>'+(n?n+(n==1?' pieza':' piezas'):'Consúltanos')+'</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>';
 }
 
 /* ───────── Lira’s Joyería · página ───────── */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 let ST=JSON.parse($('#st0').textContent),CSRF='',CAN=false,dirt=false;
 const DIM=JSON.parse($('#dims').textContent);
+const SR={open:false};
 const GRAM=['cadenas','zarcillos','anillos','pulseras'];
 const LAB={cadenas:'Cadenas y dijes',zarcillos:'Zarcillos y argollas',anillos:'Anillos',pulseras:'Pulseras',billeteras:'Billeteras',relojes:'Relojes'};
-const KEYS=['cadenas','zarcillos','anillos','pulseras','billeteras'];
+const KEYS=['cadenas','zarcillos','anillos','pulseras'];
+const HASHES=['cadenas','zarcillos','anillos','pulseras','relojes','billeteras','reparacion','visitanos','nosotros','categorias','destacados','novedades','coleccion'];
+const ALLK=['cadenas','zarcillos','anillos','pulseras','relojes','billeteras'];
+const SHORT={cadenas:'Cadenas',zarcillos:'Zarcillos',anillos:'Anillos',pulseras:'Pulseras',relojes:'Relojes',billeteras:'Billeteras'};
+const fold=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const link=t=>`https://wa.me/${ST.cfg.wa}?text=${encodeURIComponent(t)}`;
 const thumb=s=>s.startsWith('img/')?'img/t/'+s.slice(4):s;
@@ -661,8 +1184,8 @@ function worldImgs(){$$('[data-cv]').forEach(im=>{const[k,j]=im.dataset.cv.split
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
 function reveal(el,d){el.classList.add('rv');el.style.setProperty('--d',d+'ms');if(!io||CAN)el.classList.add('in');else io.observe(el)}
 
-// tarjetas
-const all=[],cards=[];
+// tarjetas: cada tarjeta lleva un número (id) para encontrarla desde el visor
+const all=[],cards=[],kof=[];let nid=0;const GIDS={};
 function fx(c,p,j){
   const im=c.querySelector('img'),ph=c.querySelector('.ph');
   const ok=()=>{im.classList.add('ok');if(!DIM[p.s]&&im.naturalWidth)ph.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight};
@@ -670,16 +1193,88 @@ function fx(c,p,j){
   if(im.complete&&im.naturalWidth)ok();else im.addEventListener('load',ok);
   reveal(c,(j%4)*70);
 }
+function mkCard(p,k,j,n,mv){
+  const id=nid++,c=document.createElement('article');c.className='card cd';
+  all[id]=p;kof[id]=k;cards[id]=c;
+  c.innerHTML=cardHTML(p,id,{dim:DIM,esc,thumb,link,can:CAN,mv,k,j});fx(c,p,n);return c;
+}
+function fillGrid(key,box,list,mv){
+  (GIDS[key]||[]).forEach(i=>{delete all[i];delete cards[i];delete kof[i]});GIDS[key]=[];
+  box.textContent='';box.dataset.n=list.length;
+  list.forEach(({p,k,j},n)=>{const c=mkCard(p,k,j,n,mv);GIDS[key].push(nid-1);box.appendChild(c)});
+}
+
+/* ───────── filtros y orden de cada catálogo ───────── */
+const VIEW={};ALLK.forEach(k=>VIEW[k]={f:'todo',o:'def'});
+const hasP=p=>!isNaN(priceNum(p.p));
+function tiposOf(k){return[...new Set(ST.cats[k].map(p=>(p.tp||'').trim()).filter(Boolean))]}
+function chipsOf(k){
+  const L=ST.cats[k],ch=[['todo','Todo',L.length]],c=f=>L.filter(f).length;
+  const nw=c(p=>p.nw),ft=c(p=>p.ft),ag=c(p=>p.ag),tp=tiposOf(k);
+  if(nw||CAN)ch.push(['nuevo','Nuevo',nw]);
+  if(ft||CAN)ch.push(['destacado','Destacado',ft]);
+  if(ag||CAN)ch.push(['disp','Disponible',L.length-ag]);
+  if(tp.length>1||(CAN&&tp.length))tp.forEach(t=>ch.push(['tp:'+t,t,c(p=>(p.tp||'').trim()===t)]));
+  return ch;
+}
+function optsOf(k){
+  const L=ST.cats[k],o=[['def','Orden de la tienda']];
+  if(L.filter(hasP).length>1||CAN){o.push(['pa','Precio: de menor a mayor']);o.push(['pd','Precio: de mayor a menor'])}
+  if(L.some(p=>p.nw)||CAN)o.push(['nw','Novedades primero']);
+  return o;
+}
+function viewOf(k){
+  const v=VIEW[k];let L=ST.cats[k].map((p,j)=>({p,k,j}));
+  if(v.f==='nuevo')L=L.filter(x=>x.p.nw);else if(v.f==='destacado')L=L.filter(x=>x.p.ft);else if(v.f==='disp')L=L.filter(x=>!x.p.ag);else if(v.f.startsWith('tp:'))L=L.filter(x=>(x.p.tp||'').trim()===v.f.slice(3));
+  if(v.o==='pa'||v.o==='pd'){const s=v.o==='pa'?1:-1;L.sort((a,b)=>{const x=priceNum(a.p.p),y=priceNum(b.p.p);if(isNaN(x)&&isNaN(y))return 0;if(isNaN(x))return 1;if(isNaN(y))return -1;return(x-y)*s})}
+  else if(v.o==='nw')L.sort((a,b)=>(b.p.nw?1:0)-(a.p.nw?1:0));
+  return L;
+}
+const plain=k=>VIEW[k].f==='todo'&&VIEW[k].o==='def';
+function renderTb(k){
+  const grid=$('#l-'+k);if(!grid)return;const host=grid.closest('.wg')||grid;
+  let tb=host.previousElementSibling;if(!tb||!tb.classList.contains('tb')){tb=document.createElement('div');tb.className='tb';host.before(tb)}
+  tb.dataset.tb=k;const ch=chipsOf(k),op=optsOf(k),v=VIEW[k];
+  if(!ch.some(c=>c[0]===v.f))v.f='todo';if(!op.some(o=>o[0]===v.o))v.o='def';
+  const show=ST.cats[k].length>1&&(ch.length>1||op.length>1);tb.hidden=!show;if(!show)return;
+  tb.innerHTML=(ch.length>1?'<div class="tbf" role="group" aria-label="Filtrar '+esc(SHORT[k])+'">'+ch.map(([f,l,n])=>'<button type="button" class="chip" data-f="'+esc(f)+'" aria-pressed="'+(v.f===f)+'">'+esc(l)+' <small>'+n+'</small></button>').join('')+'</div>':'<span></span>')
+   +(op.length>1?'<label class="tbs"><span>Ordenar</span><select aria-label="Ordenar '+esc(SHORT[k])+'">'+op.map(([o,l])=>'<option value="'+o+'"'+(v.o===o?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></label>':'');
+}
+function renderGrid(k){
+  const box=$('#l-'+k);if(!box)return;
+  const L=viewOf(k);fillGrid(k,box,L,plain(k));
+  if(!L.length&&ST.cats[k].length){box.dataset.n=0;box.innerHTML='<p class="emp">No hay piezas con este filtro. <button type="button" class="lnk" data-f="todo" data-k="'+k+'">Ver todas</button></p>'}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.tb .chip,.emp [data-f]');if(!b)return;
+  const k=b.closest('.tb')?b.closest('.tb').dataset.tb:b.dataset.k;VIEW[k].f=b.dataset.f;
+  const tb=$('.tb[data-tb="'+k+'"]');if(tb)$$('.chip',tb).forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===VIEW[k].f));
+  renderGrid(k);
+});
+document.addEventListener('change',e=>{const s=e.target.closest('.tbs select');if(!s)return;const k=s.closest('.tb').dataset.tb;VIEW[k].o=s.value;renderGrid(k)});
+
+/* ───────── inicio: categorías con foto, destacados y novedades ───────── */
+function renderTiles(){
+  const g=$('#ctg');if(!g)return;
+  g.innerHTML=ALLK.map(k=>tileHTML(k,SHORT[k],ST.cats[k][0],ST.cats[k].length,{thumb})).join('');
+  $$('.ct',g).forEach((c,i)=>reveal(c,i*60));
+}
+function renderHome(){
+  [['destacados','ft','Aún no hay piezas destacadas. En el panel, en Fotos, marca “Destacada” en las piezas que quieras ver aquí.'],['novedades','nw','Aún no hay novedades. En el panel, en Fotos, marca “Nueva” en las piezas recién llegadas.']].forEach(([id,f,hint])=>{
+    const sec=$('#'+id),box=$('#l-'+id);if(!sec)return;
+    const L=[];ALLK.forEach(k=>ST.cats[k].forEach((p,j)=>{if(p[f])L.push({p,k,j})}));
+    const list=L.slice(0,8);sec.hidden=!list.length&&!CAN;
+    fillGrid(id,box,list,false);
+    if(!list.length)box.innerHTML='<p class="emp">'+esc(hint)+'</p>';
+  });
+}
+function renderDD(){
+  const m=$('#ddm');if(!m)return;
+  m.innerHTML=KEYS.map(k=>{const p=ST.cats[k][0],n=ST.cats[k].length;return '<a href="#'+k+'"><img src="'+(p?thumb(p.s):'img/logo.jpg')+'" alt="" width="44" height="44" loading="lazy" decoding="async"><span>'+SHORT[k]+'<small>'+(n?n+(n==1?' pieza':' piezas'):'Consúltanos')+'</small></span></a>'}).join('');
+}
 function render(){
-  all.length=0;cards.length=0;
-  for(const k in ST.cats){
-    const box=$('#l-'+k);if(!box)continue;box.innerHTML='';box.dataset.n=ST.cats[k].length;
-    ST.cats[k].forEach((p,j)=>{
-      const id=all.push(p)-1,c=document.createElement('article');c.className='card cd';
-      c.innerHTML=cardHTML(p,id,{dim:DIM,esc,thumb,link,can:CAN,k,j});
-      cards[id]=c;fx(c,p,j);box.appendChild(c);
-    });
-  }
+  ALLK.forEach(k=>{if(ST.cats[k]){renderTb(k);renderGrid(k)}});
+  renderHome();renderTiles();renderDD();if(typeof SR!=='undefined'&&SR.open)renderSearch();
 }
 function paint(){applyText();applyCfg();render();worldImgs()}
 
@@ -702,7 +1297,7 @@ if(LERP){
   root.classList.add('lenis');
   addEventListener('wheel',e=>{
     if(e.ctrlKey||e.defaultPrevented||document.body.classList.contains('lock'))return;
-    if(e.target.closest&&e.target.closest('.lb,.dlg,.mnav,.adm'))return;
+    if(e.target.closest&&e.target.closest('.lb,.dlg,.mnav,.adm,.sr'))return;
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
     e.preventDefault();ty=clamp(ty+e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1),0,maxY());
   },{passive:false});
@@ -719,7 +1314,7 @@ function scrollToEl(el){
 function goHash(h){
   const id=h.slice(1);if(!id)return false;
   const k=KEYS.indexOf(id);
-  if(k>=0){pick(k,true);scrollToEl($('#coleccion'));return true}
+  if(k>=0){pick(k,true);const sp=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;goY($('#seg').getBoundingClientRect().top+scrollY-sp-16);return true}
   if(id==='inicio'){goY(0);return true}
   const el=document.getElementById(id);if(!el)return false;
   scrollToEl(el);return true;
@@ -730,7 +1325,7 @@ document.addEventListener('click',e=>{
   if(goHash(h))e.preventDefault();
 });
 
-/* ───────── portada: presentación de piezas (avanza sola; no depende del scroll) ───────── */
+/* ───────── portada (la presentación animada ya no existe; estas funciones quedan inactivas si falta #show) ───────── */
 function measure(){VW=innerWidth;VH=innerHeight}
 const cvEl=$('#show'),CVP=new Set();
 const coverPause=(k,on)=>{on?CVP.add(k):CVP.delete(k);if(cvEl)cvEl.classList.toggle('pz',CVP.size>0)};
@@ -867,17 +1462,30 @@ function endDrag(e){
 seg.addEventListener('pointerup',endDrag);seg.addEventListener('pointercancel',endDrag);
 pick(0,true);
 
-/* ───────── cabecera, menú móvil, sección activa ───────── */
+/* ───────── cabecera, menú móvil, desplegable, sección activa ───────── */
 const bg=$('#bg'),mn=$('#mn'),fl=$('#fl'),ftr=$('.ft');
-const navl=$$('.nav nav a'),mnl=()=>$$('#mn a:not(.btn)');
-mn.innerHTML=navl.map((a,i)=>`<a href="${a.getAttribute('href')}" style="--i:${i}">${a.textContent}</a>`).join('')+`<a class="btn" data-wa="Hola Lira’s Joyería, quiero información." href="#" target="_blank" rel="noopener" style="--i:${navl.length}">Escribir por WhatsApp</a>`+`<button type="button" class="btn g mnadm" id="mnAdm" style="--i:${navl.length+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.7"/><path d="M5 20c.8-3.7 3.6-5.5 7-5.5s6.2 1.8 7 5.5"/></svg>Acceso al panel</button>`;
+const MENU=[['Inicio','#inicio','inicio'],['Cadenas','#cadenas','joyas'],['Zarcillos','#zarcillos','joyas'],['Anillos','#anillos','joyas'],['Pulseras','#pulseras','joyas'],['Relojes','#relojes','relojes'],['Billeteras','#billeteras','billeteras'],['Reparaciones','#reparacion','reparacion'],['Contacto','#visitanos','visitanos']];
+const SVG_S='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+mn.innerHTML=MENU.map(([l,h,nv],i)=>`<a href="${h}" data-nv="${nv}" style="--i:${i}">${l}</a>`).join('')
+ +`<div class="mnb"><a class="btn" data-wa="Hola Lira’s Joyería, quiero información." href="#" target="_blank" rel="noopener" style="--i:${MENU.length}">Escribir por WhatsApp</a>`
+ +`<button type="button" class="btn g mnsr" id="mnSr" style="--i:${MENU.length+1}">${SVG_S}Buscar piezas</button>`
+ +`<button type="button" class="btn g mnadm" id="mnAdm" style="--i:${MENU.length+2}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.7"/><path d="M5 20c.8-3.7 3.6-5.5 7-5.5s6.2 1.8 7 5.5"/></svg>Acceso al panel</button></div>`;
 const mset=o=>{mn.classList.toggle('open',o);mn.setAttribute('aria-hidden',!o);bg.classList.toggle('x',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');document.body.classList.toggle('lock',o)};
 bg.onclick=()=>mset(!mn.classList.contains('open'));
-mn.addEventListener('click',e=>{if(e.target.closest('a'))mset(false);else if(e.target.closest('#mnAdm')){mset(false);openAdm()}});
+mn.addEventListener('click',e=>{if(e.target.closest('#mnSr')){mset(false);openSr()}else if(e.target.closest('a'))mset(false);else if(e.target.closest('#mnAdm')){mset(false);openAdm()}});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&mn.classList.contains('open'))mset(false)});
-const setAct=(h,on)=>{navl.forEach(a=>{if(a.getAttribute('href')==h)a.classList.toggle('act',on)});mnl().forEach(a=>{if(a.getAttribute('href')==h)a.classList.toggle('act',on)})};
-const spy=new IntersectionObserver(es=>es.forEach(e=>{const h='#'+e.target.id;if(e.isIntersecting){navl.concat(mnl()).forEach(a=>a.classList.toggle('act',a.getAttribute('href')==h))}else if(e.boundingClientRect.top>0)setAct(h,false)}),{rootMargin:'-45% 0px -50% 0px'});
-$$('main>section.wrap[id]').forEach(s=>spy.observe(s));
+// menú desplegable de joyas: con el ratón se abre al pasar; en el celular, al tocar
+const dd=$('#dd'),ddb=$('#ddb');let ddT=0;
+const ddSet=o=>{clearTimeout(ddT);dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)};
+ddb.addEventListener('click',e=>{e.stopPropagation();if(FINE){ddSet(false);goHash('#coleccion')}else ddSet(!dd.classList.contains('open'))});
+if(FINE){dd.addEventListener('mouseenter',()=>{clearTimeout(ddT);ddT=setTimeout(()=>ddSet(true),70)});dd.addEventListener('mouseleave',()=>{clearTimeout(ddT);ddT=setTimeout(()=>ddSet(false),200)})}
+dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))ddSet(false)});
+dd.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){e.stopPropagation();ddSet(false);ddb.focus()}});
+dd.addEventListener('click',e=>{if(e.target.closest('a'))ddSet(false)});
+document.addEventListener('click',e=>{if(!dd.contains(e.target))ddSet(false)});
+const setNv=nv=>$$('.nav [data-nv],#mn [data-nv]').forEach(a=>a.classList.toggle('act',a.dataset.nv===nv));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setNv(e.target.dataset.nv)}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main [data-nv]').forEach(x=>spy.observe(x));
 
 // desplazamiento: botón de WhatsApp flotante, profundidad en la foto
 const pic=$('#pic'),picImg=$('#pic img');let busy=false;
@@ -890,19 +1498,36 @@ function onScroll(){
 addEventListener('scroll',()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;onScroll()})},{passive:true});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{measure();place(sel,true);sy=ty=scrollY},120)});
 
-// visor de fotos: la foto crece desde su miniatura y vuelve a ella al cerrar
-const lb=$('#lb'),zw=$('#zw'),li=$('#lbi');let cur=0,opener=null,closing=false,hid=null;
+// visor y detalle de la pieza: la foto crece desde su miniatura y vuelve a ella al cerrar
+const lb=$('#lb'),zw=$('#zw'),li=$('#lbi');let LBL=[],cur=0,ci=0,opener=null,closing=false,hid=null;
 const hideThumb=el=>{if(hid&&hid!==el)hid.style.visibility='';hid=el||null;if(el)el.style.visibility='hidden'};
-function fit(r){const maxH=Math.min(innerHeight*(innerWidth<520?.6:.64),820),maxW=Math.min(innerWidth*.92,880);let h=maxH,w=h*r;if(w>maxW){w=maxW;h=w/r}zw.style.width=w+'px';zw.style.height=h+'px'}
-function show(i){
-  zreset();cur=(i+all.length)%all.length;const p=all[cur],d=DIM[p.s];
-  fit(d?d[0]/d[1]:9/16);li.alt=p.n;li.src=thumb(p.s);
-  const big=new Image();big.onload=()=>{if(all[cur]===p){li.src=p.s;if(!d)fit(big.naturalWidth/big.naturalHeight);zapply()}};big.src=p.s;
-  [1,-1].forEach(k=>{const q=all[(cur+k+all.length)%all.length];if(q)new Image().src=q.s});
-  $('#lbt').textContent=[p.n,fmtG(p.g),p.p].filter(Boolean).join(' · ');
-  {const dt=[fmtG(p.g),p.p].filter(Boolean).join(' · ');$('#lbw').href=link('Hola Lira’s Joyería, me interesa: '+p.n+(dt?' ('+dt+')':''))}
-  hideThumb(cards[cur]&&cards[cur].querySelector('img'));
+function fit(r){const wide=innerWidth>=900,maxH=Math.min(innerHeight*(wide?.8:innerWidth<520?.5:.56),820),maxW=wide?Math.min(innerWidth*.46,560):Math.min(innerWidth-32,640);let h=maxH,w=h*r;if(w>maxW){w=maxW;h=w/r}zw.style.width=w+'px';zw.style.height=h+'px'}
+const photosOf=p=>[p.s,...(p.x||[])];
+const lbk=$('#lbk'),lbtg=$('#lbtg'),lbp=$('#lbp'),lbdsc=$('#lbdsc'),lbs=$('#lbs'),lbth=$('#lbth'),lbw=$('#lbw'),lbwt=$('#lbwt');
+function lbDetail(p,k){
+  lbk.textContent=LAB[k]||'';lbtg.innerHTML=tagsHTML(p);
+  $('#lbt').textContent=(p.n||'').trim()||'Pieza';
+  lbp.textContent=p.p||'';lbp.hidden=!p.p;
+  const dsc=(p.d||'').trim();lbdsc.textContent=dsc;lbdsc.hidden=!dsc;
+  const rows=[['Material',(p.m||'').trim()],['Peso',fmtG(p.g)],['Medida',(p.l||'').trim()],['Tipo',(p.tp||'').trim()],['Disponibilidad',p.ag?'Agotado':'Disponible · confirma por WhatsApp']].filter(r=>r[1]);
+  lbs.innerHTML=rows.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+esc(b)+'</dd></div>').join('');
+  const ph=photosOf(p);lbth.hidden=ph.length<2;
+  lbth.innerHTML=ph.length<2?'':ph.map((u,j)=>'<button type="button" data-j="'+j+'" aria-label="Foto '+(j+1)+' de '+ph.length+'"><img src="'+thumb(u)+'" alt="" loading="lazy" decoding="async"></button>').join('');
+  lbw.href=link(waMsg(p));lbwt.textContent=p.ag?'Preguntar si volverá':'Consultar esta pieza';
 }
+function lbPhoto(pi){
+  const p=all[LBL[cur]],ph=photosOf(p);ci=Math.min(Math.max(pi,0),ph.length-1);const src=ph[ci],d=DIM[src];
+  zreset();fit(d?d[0]/d[1]:(ci?4/5:9/16));li.alt=p.n;li.src=thumb(src);
+  const big=new Image();big.onload=()=>{if(all[LBL[cur]]===p&&photosOf(p)[ci]===src){li.src=src;if(!d)fit(big.naturalWidth/big.naturalHeight);zapply()}};big.src=src;
+  $$('#lbth button').forEach((b,j)=>b.setAttribute('aria-current',j===ci));
+}
+function show(pos){
+  cur=(pos+LBL.length)%LBL.length;const id=LBL[cur],p=all[id];
+  lbDetail(p,kof[id]);lbPhoto(0);lb.classList.toggle('one',LBL.length<2);
+  [1,-1].forEach(o=>{const q=all[LBL[(cur+o+LBL.length)%LBL.length]];if(q)new Image().src=q.s});
+  hideThumb(cards[id]&&cards[id].querySelector('img'));lb.scrollTop=0;
+}
+lbth.addEventListener('click',e=>{const b=e.target.closest('button');if(b)lbPhoto(+b.dataset.j)});
 function flip(o,opening){
   if(still||!o||!o.isConnected)return Promise.resolve();
   const a=o.getBoundingClientRect(),z=zw.getBoundingClientRect();
@@ -912,24 +1537,26 @@ function flip(o,opening){
   return an.finished.catch(()=>{}).then(()=>an.cancel());
 }
 function openLB(b){
-  if(!all.length)return;opener=b;closing=false;lb.classList.remove('out');
-  const o=b.querySelector('img');show(+b.dataset.i);
-  lb.classList.add('open');document.body.classList.add('lock');
+  const grid=b.closest('.gal,.dc'),id=+b.dataset.i;if(!grid||!all[id])return;
+  LBL=[...grid.querySelectorAll('.ph')].map(x=>+x.dataset.i).filter(i=>all[i]);
+  opener=b;closing=false;lb.classList.remove('out');
+  const o=b.querySelector('img');show(Math.max(0,LBL.indexOf(id)));
+  lb.classList.add('open');document.body.classList.add('lock');lb.scrollTop=0;
   flip(o,true);$('.lbx',lb).focus({preventScroll:true});
 }
 async function closeLB(){
   if(!lb.classList.contains('open')||closing)return;closing=true;
-  const o=cards[cur]&&cards[cur].querySelector('img');
+  const id=LBL[cur],o=cards[id]&&cards[id].isConnected&&cards[id].querySelector('img');
   zreset();lb.classList.add('out');
   await flip(o,false);
-  lb.classList.remove('open','out');if(!mn.classList.contains('open'))document.body.classList.remove('lock');
-  hideThumb(null);closing=false;const t=cards[cur]&&cards[cur].querySelector('.ph');(t||opener)&&(t||opener).focus({preventScroll:true});
+  lb.classList.remove('open','out');if(!mn.classList.contains('open')&&!SR.open)document.body.classList.remove('lock');
+  hideThumb(null);closing=false;const t=cards[id]&&cards[id].isConnected&&cards[id].querySelector('.ph');const f=t||(opener&&opener.isConnected?opener:null);f&&f.focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.ph');if(b&&!window._moved)openLB(b)});
 $('.lbx',lb).onclick=closeLB;$('.lbn.p',lb).onclick=()=>show(cur-1);$('.lbn.n',lb).onclick=()=>show(cur+1);
-lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lbm'))closeLB()});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key=='Escape')closeLB();if(e.key=='+'||e.key=='=')zc(1.4);if(e.key=='-')zc(1/1.4);if(e.key=='0')zreset();if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
-addEventListener('resize',()=>{if(lb.classList.contains('open')){const p=all[cur],d=DIM[p.s];fit(d?d[0]/d[1]:(li.naturalWidth?li.naturalWidth/li.naturalHeight:9/16));zapply()}});
+addEventListener('resize',()=>{if(lb.classList.contains('open')){const p=all[LBL[cur]],d=DIM[photosOf(p)[ci]];fit(d?d[0]/d[1]:(li.naturalWidth?li.naturalWidth/li.naturalHeight:9/16));zapply()}});
 let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50&&Z.s==1&&Date.now()-lp>400)show(cur+(d<0?1:-1))});
 // lupa
@@ -944,6 +1571,38 @@ zw.addEventListener('pointerdown',e=>{zw.setPointerCapture(e.pointerId);P.set(e.
 zw.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;mv+=Math.abs(dx)+Math.abs(dy);if(P.size==2){lp=Date.now();const[a,b]=[...P.values()];zat(s0*Math.hypot(a.x-b.x,a.y-b.y)/d0,(a.x+b.x)/2,(a.y+b.y)/2)}else if(Z.s>1){Z.x+=dx;Z.y+=dy;zapply()}});
 const pend=e=>{P.delete(e.pointerId);if(P.size==0){const tap=!multi&&mv<8&&e.type=='pointerup';multi=false;if(tap){Z.s>1?zreset():zat(2.5,e.clientX,e.clientY)}}};
 zw.addEventListener('pointerup',pend);zw.addEventListener('pointercancel',pend);
+
+/* ───────── buscador de piezas ───────── */
+const sr=$('#sr'),sri=$('#sri'),sg=$('#sg'),srn=$('#srn'),srq=$('#srq');let srLast=null,srT=0;
+const srHit=(p,k,ws)=>{const h=fold([p.n,p.d,p.m,p.tp,p.l,p.p,SHORT[k],LAB[k]].join(' '));return ws.every(w=>h.includes(w))};
+function renderSearch(){
+  const raw=sri.value.trim(),ws=fold(raw).split(/\s+/).filter(Boolean);
+  srq.innerHTML=ws.length?'':ALLK.map(k=>'<a class="chip" href="#'+k+'">'+SHORT[k]+'</a>').join('');
+  const L=[];if(ws.length)ALLK.forEach(k=>ST.cats[k].forEach((p,j)=>{if(srHit(p,k,ws))L.push({p,k,j})}));
+  fillGrid('sr',sg,L.slice(0,40),false);
+  srn.textContent=ws.length?(L.length?L.length+(L.length==1?' pieza encontrada':' piezas encontradas'):''):'Escribe el nombre de una pieza, una categoría o un material.';
+  if(ws.length&&!L.length)sg.innerHTML='<p class="emp">No encontramos “'+esc(raw)+'”. Escríbenos y te decimos qué tenemos. <a class="lnk" target="_blank" rel="noopener" href="'+link('Hola Lira’s Joyería, busco: '+raw)+'">Preguntar por WhatsApp</a></p>';
+}
+function openSr(){
+  if(sr.classList.contains('open'))return;srLast=document.activeElement;
+  sr.removeAttribute('inert');sr.setAttribute('aria-hidden','false');SR.open=true;document.body.classList.add('lock');
+  renderSearch();requestAnimationFrame(()=>sr.classList.add('open'));setTimeout(()=>sri.focus({preventScroll:true}),80);
+}
+function closeSr(){
+  if(!sr.classList.contains('open'))return;
+  sr.classList.remove('open');sr.setAttribute('inert','');sr.setAttribute('aria-hidden','true');SR.open=false;
+  if(!mn.classList.contains('open')&&!lb.classList.contains('open'))document.body.classList.remove('lock');
+  if(srLast&&srLast.focus&&srLast.isConnected)srLast.focus({preventScroll:true});
+}
+$('#srb').onclick=openSr;$('#srx').onclick=closeSr;
+sri.addEventListener('input',()=>{clearTimeout(srT);srT=setTimeout(renderSearch,90)});
+sri.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(srT);renderSearch();sri.blur()}});
+sr.addEventListener('click',e=>{if(e.target.closest('.sr-q a'))closeSr();else if(e.target===sr||e.target.classList.contains('sr-in'))closeSr()});
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&SR.open&&!lb.classList.contains('open')&&!$('.dlg'))closeSr();
+  const t=e.target,typing=t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+  if(!typing&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key==='/'&&!lb.classList.contains('open')&&!adm.classList.contains('open')){e.preventDefault();openSr()}
+});
 
 // reloj con la hora de Caracas (UTC−4 todo el año)
 const dh=$('#hh'),dm=$('#mh'),ds=$('#sh2'),dg=$('#dig'),dial=$('#dial');let dvis=true,lastMin=-1;
@@ -966,7 +1625,7 @@ $('#yr').textContent=new Date().getFullYear();
 paint();place(sel,true);onScroll();
 requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('ld')));
 if(first===undefined)live.then(j=>{if(j&&j.cats&&!CAN){ST=j;paint()}});
-if(KEYS.includes(location.hash.slice(1)))setTimeout(()=>goHash(location.hash),50);
+if(HASHES.includes(location.hash.slice(1)))setTimeout(()=>goHash(location.hash),50);
 
 // ===== PANEL DE ADMINISTRACIÓN (pantalla completa; solo edita quien entra con usuario y clave) =====
 function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const r=Math.min(1,1080/im.width,1920/im.height),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);(function tr(q){c.toBlob(b=>{if(!b)return no();if(b.size>1.3e6&&q>.5)tr(q-.12);else ok(b)},'image/jpeg',q)})(.82)};im.onerror=()=>no();im.src=u})}
@@ -976,11 +1635,15 @@ function dlg(h){const d=document.createElement('div');d.className='dlg';d.innerH
 const adm=$('#adm'),admBar=$('#admBar'),admSave=$('#admSave');
 const GR=[
  ['Inicio',[[105,'Frase pequeña sobre el título'],[0,'Título · línea 1'],[1,'Título · línea 2'],[2,'Título · línea 2 (letra dorada)'],[3,'Texto de presentación']]],
- ['Cinta dorada',[[100,'Palabra 1'],[101,'Palabra 2'],[102,'Palabra 3'],[103,'Palabra 4'],[104,'Palabra 5']]],
- ['Presentación del inicio',[[110,'Cadenas · título'],[111,'Cadenas · frase'],[120,'Zarcillos · título'],[121,'Zarcillos · frase'],[112,'Anillos · título'],[113,'Anillos · frase'],[122,'Pulseras · título'],[123,'Pulseras · frase'],[114,'Relojes · título'],[115,'Relojes · frase']]],
- ['Colección',[[106,'Etiqueta pequeña'],[107,'Título · línea 1'],[108,'Título · línea 2'],[109,'Texto bajo el título'],[4,'Cadenas · título'],[5,'Cadenas · texto'],[6,'Zarcillos · título'],[7,'Zarcillos · texto'],[8,'Anillos · título'],[9,'Anillos · texto'],[10,'Pulseras · título'],[11,'Pulseras · texto'],[12,'Billeteras · título'],[13,'Billeteras · texto']]],
+ ['Franja de datos',[[100,'Palabra 1'],[101,'Palabra 2'],[102,'Palabra 3'],[103,'Palabra 4'],[104,'Palabra 5']]],
+ ['Categorías con foto',[[130,'Etiqueta pequeña'],[131,'Título · línea 1'],[132,'Título · línea 2']]],
+ ['Piezas destacadas',[[133,'Etiqueta pequeña'],[134,'Título'],[135,'Texto']]],
+ ['Novedades',[[136,'Etiqueta pequeña'],[137,'Título'],[138,'Texto']]],
+ ['Colección',[[106,'Etiqueta pequeña'],[107,'Título · línea 1'],[108,'Título · línea 2'],[109,'Texto bajo el título'],[4,'Cadenas · título'],[5,'Cadenas · texto'],[6,'Zarcillos · título'],[7,'Zarcillos · texto'],[8,'Anillos · título'],[9,'Anillos · texto'],[10,'Pulseras · título'],[11,'Pulseras · texto']]],
  ['Relojes',[[116,'Etiqueta pequeña'],[14,'Título'],[15,'Texto']]],
+ ['Billeteras',[[139,'Etiqueta pequeña'],[12,'Título'],[13,'Texto']]],
  ['Reparaciones',[[117,'Etiqueta pequeña'],[16,'Título'],[18,'Servicio 1 · título'],[19,'Servicio 1 · texto'],[20,'Servicio 2 · título'],[21,'Servicio 2 · texto'],[22,'Servicio 3 · título'],[23,'Servicio 3 · texto'],[24,'Servicio 4 · título'],[25,'Servicio 4 · texto'],[17,'Recuadro dorado · texto']]],
+ ['Quiénes somos',[[140,'Etiqueta pequeña'],[141,'Título'],[142,'Texto'],[143,'Recuadro 1 · título'],[144,'Recuadro 1 · texto'],[145,'Recuadro 2 · título'],[146,'Recuadro 2 · texto'],[147,'Recuadro 3 · título'],[148,'Recuadro 3 · texto'],[149,'Recuadro 4 · título'],[150,'Recuadro 4 · texto']]],
  ['Visítanos',[[118,'Etiqueta pequeña'],[26,'Título'],[27,'Texto'],[28,'Nombre del negocio'],[29,'Dirección y horario (una línea por renglón)']]]
 ];
 const TABS=[['fotos','Fotos'],['textos','Textos'],['contacto','Contacto']];
@@ -1024,9 +1687,10 @@ function fotosUI(B){
   Object.keys(LAB).forEach(k=>{const b=mk('button');b.type='button';b.setAttribute('aria-pressed',k===ACAT);b.append(LAB[k]);const s=mk('small',null,String(ST.cats[k].length));b.append(s);b.onclick=()=>{if(ACAT===k)return;ACAT=k;ANIM=true;bodyR()};pills.append(b)});
   B.append(pills);
   const L=ST.cats[ACAT];
-  const top=mk('div','adm-top');top.append(mk('p','adm-p',L.length?L.length+' pieza(s) en '+LAB[ACAT]+'. Cambia el nombre, el precio, los gramos o el orden; se ve al instante detrás del panel.':'Esta categoría todavía no tiene fotos.'));
+  const top=mk('div','adm-top');top.append(mk('p','adm-p',L.length?L.length+' pieza(s) en '+LAB[ACAT]+'. Cambia el nombre, el precio, los gramos o el orden y marca Nueva, Destacada o Agotada. Se ve al instante detrás del panel.':'Esta categoría todavía no tiene fotos.'));
   const add=mk('button','btn s');add.type='button';add.innerHTML=ICO.pl;add.append(' Agregar fotos');add.querySelector('svg').style.cssText='width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round';add.onclick=()=>addTo(ACAT);top.append(add);top.firstChild.style.margin='0';B.append(top);
-  if(['cadenas','zarcillos','anillos','pulseras','relojes'].includes(ACAT)){const n=mk('div','adm-note','La primera foto de Cadenas, Zarcillos, Anillos, Pulseras y Relojes es la que sale en la presentación de la portada del inicio. Si quieres cambiarla, muévela al primer lugar.');B.append(n)}
+  if(['cadenas','zarcillos','anillos','pulseras','relojes'].includes(ACAT)){const n=mk('div','adm-note','La primera foto de cada categoría es la que sale en su tarjeta de la sección Categorías del inicio y en el menú Joyas. Si quieres cambiarla, muévela al primer lugar.');B.append(n)}
+  const dl=mk('datalist');dl.id='tpl';tiposOf(ACAT).forEach(t=>dl.append(new Option(t)));B.append(dl);
   L.forEach((p,j)=>B.append(prow(p,j,L)));
 }
 function prow(p,j,L){
@@ -1034,7 +1698,7 @@ function prow(p,j,L){
   const th=mk('div','th'),im=new Image();im.loading='lazy';im.decoding='async';im.alt='';im.src=thumb(p.s);im.onerror=()=>{if(!im.dataset.f){im.dataset.f=1;im.src=p.s}};th.append(im,mk('b','',String(j+1)));
   const col=mk('div'),fl=mk('div','fl'),nm=mk('input'),pr=mk('input');
   nm.value=p.n||'';nm.placeholder='Nombre de la pieza';nm.setAttribute('aria-label','Nombre de la pieza '+(j+1));nm.maxLength=120;nm.oninput=()=>{p.n=nm.value;touch()};
-  pr.value=p.p||'';pr.placeholder='Precio (ej. $120)';pr.setAttribute('aria-label','Precio de la pieza '+(j+1));pr.maxLength=40;pr.oninput=()=>{p.p=pr.value;touch()};
+  pr.value=p.p||'';pr.placeholder='Precio $';pr.setAttribute('aria-label','Precio de la pieza '+(j+1));pr.maxLength=40;pr.oninput=()=>{p.p=pr.value;touch()};
   fl.append(nm,pr);
   if(GRAM.includes(ACAT)){
     fl.classList.add('g3');
@@ -1053,7 +1717,21 @@ function prow(p,j,L){
   const mv=mk('select');mv.setAttribute('aria-label','Mover a otra categoría');mv.append(new Option('Mover a…',''));Object.keys(LAB).filter(x=>x!==ACAT).forEach(x=>mv.append(new Option(LAB[x],x)));
   mv.onchange=()=>{if(!mv.value)return;L.splice(j,1);if(!GRAM.includes(mv.value))delete p.g;ST.cats[mv.value].push(p);repaint(true);dirty();say('Movida a '+LAB[mv.value]+' (al final de la lista).');ANIM=false;bodyR()};
   let sure=0;const dl=btn(ICO.tr,'Quitar pieza',()=>{if(!sure){sure=1;dl.classList.add('sure');dl.querySelector('svg').insertAdjacentHTML('afterend','<span style="margin-left:.4rem">¿Seguro?</span>');dl.style.padding='0 .9rem';setTimeout(()=>{if(dl.isConnected){sure=0;dl.classList.remove('sure');dl.innerHTML=ICO.tr;dl.style.padding=''}},3000);return}L.splice(j,1);repaint(true);dirty();ANIM=false;bodyR()},'dn');
-  ac.append(u,d,lab,mv,dl);col.append(fl,ac);col.style.display='contents';fl.style.gridColumn='2';r.append(th,fl,ac);
+  ac.append(u,d,lab,mv,dl);col.append(fl,ac);col.style.display='contents';fl.style.gridColumn='2';
+  // etiquetas rápidas y más datos
+  const flg=mk('div','flg');flg.setAttribute('role','group');flg.setAttribute('aria-label','Etiquetas de la pieza '+(j+1));
+  [['nw','Nueva'],['ft','Destacada'],['ag','Agotada']].forEach(([key,lb])=>{const b=mk('button','fg',lb);b.type='button';b.setAttribute('aria-pressed',!!p[key]);b.onclick=()=>{if(p[key])delete p[key];else p[key]=1;b.setAttribute('aria-pressed',!!p[key]);touch()};flg.append(b)});
+  const det=mk('details','more'),sm=mk('summary',null,'Más datos: descripción, material, medida, tipo y fotos extra');
+  if(p.d||p.m||p.l||p.tp||(p.x&&p.x.length))det.open=true;
+  const ta=mk('textarea');ta.rows=2;ta.maxLength=700;ta.value=p.d||'';ta.placeholder='Descripción de la pieza (opcional)';ta.setAttribute('aria-label','Descripción de la pieza '+(j+1));ta.oninput=()=>{p.d=ta.value;if(!p.d.trim())delete p.d;autoh(ta);touch()};
+  const mr=mk('div','mr'),fld=(key,ph,max,al,list)=>{const i=mk('input');i.value=p[key]||'';i.placeholder=ph;i.maxLength=max;i.setAttribute('aria-label',al+' de la pieza '+(j+1));if(list)i.setAttribute('list',list);i.oninput=()=>{p[key]=i.value;if(!p[key].trim())delete p[key];touch()};return i};
+  mr.append(fld('m','Material (ej. Oro 18k)',60,'Material'),fld('l','Medida (ej. 50 cm)',40,'Medida o longitud'),fld('tp','Tipo (ej. Argolla)',40,'Tipo de joya','tpl'));
+  const xs=mk('div','xs'),drawX=()=>{xs.textContent='';(p.x||[]).forEach((u,i)=>{const w=mk('span','xt'),im2=new Image();im2.src=thumb(u);im2.alt='Foto extra '+(i+1);im2.onerror=()=>{if(!im2.dataset.f){im2.dataset.f=1;im2.src=u}};const rm=mk('button',null,'×');rm.type='button';rm.setAttribute('aria-label','Quitar la foto extra '+(i+1));rm.onclick=()=>{p.x.splice(i,1);if(!p.x.length)delete p.x;drawX();touch()};w.append(im2,rm);xs.append(w)});
+    if((p.x||[]).length<4){const lx=mk('label','ib');lx.innerHTML=ICO.im;lx.append(' Agregar foto extra');const ix=mk('input');ix.type='file';ix.accept='image/*';ix.multiple=true;lx.append(ix);
+      ix.onchange=async()=>{const fs=[...ix.files].slice(0,4-(p.x||[]).length);if(!fs.length)return;say('Subiendo foto extra…');let n=0;for(const f of fs){try{(p.x=p.x||[]).push(await up(await shrink(f)));n++}catch(e){say('No se pudo subir una foto')}}if(n){drawX();touch();say(n+' foto(s) extra agregadas. Falta publicar.')}};xs.append(lx)}};
+  drawX();
+  det.append(sm,ta,mr,mk('p','adm-p','Fotos extra de esta misma pieza (hasta 4). Salen como miniaturas al abrir la pieza.'),xs);
+  r.append(th,fl,flg,det,ac);
   return r;
 }
 
@@ -1088,9 +1766,11 @@ function contactoUI(B){
 }
 
 // —— barra de abajo: publicar, respaldo, descartar ——
+const extN=S=>Object.values((S&&S.cats)||{}).flat().filter(p=>p&&(p.d||p.m||p.l||p.tp||p.nw||p.ft||p.ag||(p.x&&p.x.length))).length;
 async function publish(){
   const a=$('#a3');admSave.disabled=true;if(a)a.disabled=true;say('Publicando…');
-  try{const r=await fetch('/api/save',{method:'POST',headers:{'X-CSRF':CSRF,'Content-Type':'application/json'},body:JSON.stringify(ST)}),j=await r.json();if(!r.ok)throw new Error(j.error||'error');dirt=false;say('Publicado ✓ Ya lo ven todos los visitantes',true)}
+  try{const r=await fetch('/api/save',{method:'POST',headers:{'X-CSRF':CSRF,'Content-Type':'application/json'},body:JSON.stringify(ST)}),j=await r.json();if(!r.ok)throw new Error(j.error||'error');dirt=false;say('Publicado ✓ Ya lo ven todos los visitantes',true);
+    const n=extN(ST);if(n){try{const back=await(await fetch('/api/data',{cache:'no-store'})).json();if(extN(back)<n)say('Publicado, pero el servidor todavía no guarda descripción, material, etiquetas ni fotos extra. Sube el archivo src/worker.js nuevo a GitHub y vuelve a publicar.')}catch(e){}}}
   catch(x){admSave.disabled=false;if(a)a.disabled=false;say('No se pudo publicar: '+x.message)}
 }
 admSave.onclick=publish;
@@ -1129,16 +1809,18 @@ function initAdmin(){
   document.addEventListener('click',e=>{const b=e.target.closest('.ctl button');if(!b)return;const c=b.parentNode,k=c.dataset.k,j=+c.dataset.j,L=ST.cats[k];
     if(b.dataset.a=='l'&&j>0){[L[j-1],L[j]]=[L[j],L[j-1]];render();worldImgs();dirty()}
     if(b.dataset.a=='r'&&j<L.length-1){[L[j+1],L[j]]=[L[j],L[j+1]];render();worldImgs();dirty()}
-    if(b.dataset.a=='e'){const p=L[j];let nf=null,sure=false;const d=dlg(`<h3>Editar pieza</h3><label>Nombre<input id="en" value="${esc(p.n)}"></label><label>Precio<input id="ep" value="${esc(p.p||'')}" placeholder="Ej: $120"></label><label>Gramos<input id="ew" inputmode="decimal" maxlength="8" value="${esc(p.g?String(p.g).replace('.',','):'')}" placeholder="Ej: 12,5 (solo cadenas, zarcillos, anillos y pulseras)"></label><label>Categoría<select id="ec">${Object.keys(LAB).map(x=>`<option value="${x}"${x==k?' selected':''}>${LAB[x]}</option>`).join('')}</select></label><label>Cambiar foto<input id="ef" type="file" accept="image/*"></label><div class="dact"><button id="ed" class="dan">Eliminar</button><button id="ex">Cancelar</button><button id="eg" class="pri">Guardar</button></div>`);
+    if(b.dataset.a=='e'){const p=L[j];let nf=null,sure=false;const d=dlg(`<h3>Editar pieza</h3><label>Nombre<input id="en" value="${esc(p.n)}"></label><label>Precio<input id="ep" value="${esc(p.p||'')}" placeholder="Ej: $120"></label><label>Gramos<input id="ew" inputmode="decimal" maxlength="8" value="${esc(p.g?String(p.g).replace('.',','):'')}" placeholder="Ej: 12,5 (solo cadenas, zarcillos, anillos y pulseras)"></label><label>Descripción<textarea id="ed" rows="3" maxlength="700" placeholder="Opcional">${esc(p.d||'')}</textarea></label><label>Material<input id="em" maxlength="60" value="${esc(p.m||'')}" placeholder="Ej: Oro 18k"></label><label>Medida o longitud<input id="el" maxlength="40" value="${esc(p.l||'')}" placeholder="Ej: 50 cm"></label><label>Tipo de joya<input id="et" maxlength="40" value="${esc(p.tp||'')}" placeholder="Ej: Argolla"></label><div class="cks"><label class="ck"><input type="checkbox" id="fn"${p.nw?' checked':''}>Nueva</label><label class="ck"><input type="checkbox" id="ff"${p.ft?' checked':''}>Destacada</label><label class="ck"><input type="checkbox" id="fa"${p.ag?' checked':''}>Agotada</label></div><label>Categoría<select id="ec">${Object.keys(LAB).map(x=>`<option value="${x}"${x==k?' selected':''}>${LAB[x]}</option>`).join('')}</select></label><label>Cambiar foto<input id="ef" type="file" accept="image/*"></label><div class="dact"><button id="ed2" class="dan">Eliminar</button><button id="ex">Cancelar</button><button id="eg" class="pri">Guardar</button></div>`);
       $('#ef',d).onchange=async v=>{if(v.target.files[0])try{nf=await shrink(v.target.files[0])}catch(x){}};
       $('#ex',d).onclick=()=>d.remove();
-      $('#ed',d).onclick=v=>{if(!sure){sure=true;v.target.textContent='¿Seguro? Toca de nuevo';return}L.splice(j,1);render();worldImgs();dirty();d.remove()};
-      $('#eg',d).onclick=async()=>{if(nf){try{p.s=await up(nf)}catch(x){say('No se pudo subir la foto');return}}p.n=$('#en',d).value.trim()||'Pieza';p.p=$('#ep',d).value.trim();const nk=$('#ec',d).value;const gv=normG($('#ew',d).value);if(gv&&GRAM.includes(nk))p.g=gv;else delete p.g;if(nk!=k){L.splice(j,1);ST.cats[nk].push(p)}render();worldImgs();dirty();d.remove()}}});
+      $('#ed2',d).onclick=v=>{if(!sure){sure=true;v.target.textContent='¿Seguro? Toca de nuevo';return}L.splice(j,1);render();worldImgs();dirty();d.remove()};
+      $('#eg',d).onclick=async()=>{if(nf){try{p.s=await up(nf)}catch(x){say('No se pudo subir la foto');return}}p.n=$('#en',d).value.trim()||'Pieza';p.p=$('#ep',d).value.trim();
+    [['d','#ed'],['m','#em'],['l','#el'],['tp','#et']].forEach(([key,id])=>{const v=$(id,d).value.trim();if(v)p[key]=v;else delete p[key]});
+    [['nw','#fn'],['ft','#ff'],['ag','#fa']].forEach(([key,id])=>{if($(id,d).checked)p[key]=1;else delete p[key]});const nk=$('#ec',d).value;const gv=normG($('#ew',d).value);if(gv&&GRAM.includes(nk))p.g=gv;else delete p.g;if(nk!=k){L.splice(j,1);ST.cats[nk].push(p)}render();worldImgs();dirty();d.remove()}}});
   $('#a5',bar).onclick=$('#admOut').onclick;
   addEventListener('beforeunload',e=>{if(dirt){e.preventDefault();e.returnValue=''}});
 }
 (async()=>{try{const m=await(await fetch('/api/me',{cache:'no-store'})).json();if(m.admin){CSRF=m.csrf;initAdmin()}}catch(e){}chk()})();
 function chk(){if(location.hash==='#admin')openAdm()}
-addEventListener('hashchange',()=>{chk();if(KEYS.includes(location.hash.slice(1)))goHash(location.hash)});
+addEventListener('hashchange',()=>{chk();if(HASHES.includes(location.hash.slice(1)))goHash(location.hash)});
 </script>
 </body></html>
