@@ -14,13 +14,26 @@ async function session(req, env) {
 const csrfOf = (env, sid) => hmac(env.SESSION_SECRET, 'csrf.' + sid);
 async function guard(req, env) { const sid = await session(req, env); if (!sid) return null; return same(req.headers.get('X-CSRF') || '', await csrfOf(env, sid)) ? sid : null; }
 const plain = (s, n) => String(s ?? '').replace(/[<>]/g, '').trim().slice(0, n);
+const gramos = v => { v = String(v ?? '').trim().replace(',', '.'); return /^\d{1,4}(\.\d{1,2})?$/.test(v) && +v > 0 ? String(+v) : ''; };
+const FOTO = /^(img\/[A-Za-z0-9_.-]+|uploads\/[a-f0-9]{16}\.jpg)$/;
 function limpiar(j) {
   const o = { cats: {}, t: {}, cfg: {} };
   for (const k of ['cadenas', 'zarcillos', 'anillos', 'pulseras', 'billeteras', 'relojes']) {
     o.cats[k] = [];
     for (const p of (Array.isArray(j?.cats?.[k]) ? j.cats[k] : [])) {
-      if (!p || !/^(img\/[A-Za-z0-9_.-]+|uploads\/[a-f0-9]{16}\.jpg)$/.test(String(p.s || ''))) continue;
-      o.cats[k].push({ s: p.s, n: plain(p.n, 120) || 'Pieza', p: plain(p.p, 40) });
+      if (!p || !FOTO.test(String(p.s || ''))) continue;
+      const it = { s: p.s, n: plain(p.n, 120) || 'Pieza', p: plain(p.p, 40) };
+      const g = gramos(p.g); if (g) it.g = g;
+      const d = plain(p.d, 700); if (d) it.d = d;          // descripción
+      const m = plain(p.m, 60); if (m) it.m = m;           // material
+      const l = plain(p.l, 40); if (l) it.l = l;           // longitud o medida
+      const tp = plain(p.tp, 40); if (tp) it.tp = tp;      // tipo de joya
+      if (p.nw) it.nw = 1;                                 // nuevo
+      if (p.ft) it.ft = 1;                                 // destacado
+      if (p.ag) it.ag = 1;                                 // agotado
+      const x = [...new Set((Array.isArray(p.x) ? p.x : []).map(String).filter(u => FOTO.test(u) && u !== p.s))].slice(0, 4);
+      if (x.length) it.x = x;                              // fotos extra de la misma pieza
+      o.cats[k].push(it);
     }
   }
   for (const [i, v] of Object.entries(j?.t && typeof j.t === 'object' ? j.t : {})) {
@@ -76,7 +89,7 @@ export default {
         let j; try { j = JSON.parse(raw); } catch { return J({ error: 'Datos no válidos' }, 400); }
         const o = limpiar(j);
         await env.DB.prepare('INSERT INTO state(id,json,updated_at) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET json=excluded.json,updated_at=excluded.updated_at').bind(JSON.stringify(o), Date.now()).run();
-        const used = new Set(Object.values(o.cats).flat().map(x => x.s));
+        const used = new Set(Object.values(o.cats).flat().flatMap(x => [x.s, ...(x.x || [])]));
         const old = await env.DB.prepare('SELECT id FROM fotos WHERE ts<?').bind(Date.now() - 3600000).all();
         const del = (old.results || []).filter(r => !used.has('uploads/' + r.id + '.jpg')).map(r => env.DB.prepare('DELETE FROM fotos WHERE id=?').bind(r.id));
         if (del.length) await env.DB.batch(del);
